@@ -1,0 +1,60 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isOwner(userId) {
+      return request.auth != null && request.auth.uid == userId;
+    }
+
+    function validNumber(field, minVal, maxVal) {
+      return !(field in request.resource.data)
+        || (request.resource.data[field] is number
+            && request.resource.data[field] >= minVal
+            && request.resource.data[field] <= maxVal);
+    }
+
+    match /users/{userId} {
+      allow read, write: if isOwner(userId);
+
+      // User profile, BMI metrics, daily goals, and allergen watchlist
+      match /profile/metrics {
+        allow read: if isOwner(userId);
+        allow write: if isOwner(userId)
+          && validNumber('weight_kg', 20, 300)
+          && validNumber('height_cm', 80, 260)
+          && validNumber('daily_calorie_goal', 500, 10000)
+          && validNumber('water_goal_ml', 500, 10000)
+          && (!('displayName' in request.resource.data)
+              || (request.resource.data.displayName is string
+                  && request.resource.data.displayName.size() <= 40))
+          && (!('allergies' in request.resource.data)
+              || (request.resource.data.allergies is list
+                  && request.resource.data.allergies.size() <= 20));
+      }
+
+      // Daily nutrition & hydration summary keyed by YYYY-MM-DD
+      match /daily_logs/{dateId} {
+        allow read: if isOwner(userId);
+        allow write: if isOwner(userId)
+          && dateId.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')
+          && validNumber('water_ml', 0, 15000)
+          && validNumber('total_calories', 0, 25000);
+
+        // Individual meal entries logged via Manual, Photo, or Voice
+        match /entries/{entryId} {
+          allow read: if isOwner(userId);
+          allow create, update: if isOwner(userId)
+            && request.resource.data.name is string
+            && request.resource.data.name.size() > 0
+            && request.resource.data.name.size() <= 160
+            && request.resource.data.kcal is number
+            && request.resource.data.kcal >= 0
+            && request.resource.data.kcal <= 10000
+            && request.resource.data.source in ['manual', 'photo', 'voice'];
+          allow delete: if isOwner(userId);
+        }
+      }
+    }
+  }
+}

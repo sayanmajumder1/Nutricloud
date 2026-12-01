@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>NutriCloud — Cloud Health &amp; Nutrition Suite</title>
+
+  <!-- Fonts & Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+
+  <!-- Custom Production Bento Styles -->
+  <link rel="stylesheet" href="css/app.css" />
+</head>
+<body>
+
+  <!-- Top Toast Stack -->
+  <div id="toastStack" class="toast-stack" aria-live="polite"></div>
+
+  <!-- =====================================================================
+       DESKTOP SIDEBAR (lg and above)
+       ===================================================================== -->
+  <aside class="desktop-sidebar d-none d-lg-flex">
+    <div class="d-flex align-items-center gap-2 mb-4 px-2">
+      <span class="brand-mark"><i class="bi bi-heart-pulse-fill"></i></span>
+      <div>
+        <div class="fw-bold fs-5 lh-1">NutriCloud</div>
+        <small class="text-muted-theme" style="font-size: 0.72rem;">GCP Health Suite</small>
+      </div>
+    </div>
+
+    <nav class="flex-grow-1" aria-label="Main navigation">
+      <button type="button" class="sidebar-nav-btn active" data-tab-target="tab-dashboard">
+        <i class="bi bi-grid-1x2-fill"></i>
+        <span>Dashboard</span>
+      </button>
+      <button type="button" class="sidebar-nav-btn" data-tab-target="tab-label">
+        <i class="bi bi-upc-scan"></i>
+        <span>Label Scanner</span>
+      </button>
+      <button type="button" class="sidebar-nav-btn" data-tab-target="tab-plate">
+        <i class="bi bi-camera-fill"></i>
+        <span>Plate Analyzer</span>
+      </button>
+      <button type="button" class="sidebar-nav-btn" data-tab-target="tab-voice">
+        <i class="bi bi-mic-fill"></i>
+        <span>Voice Logger</span>
+      </button>
+    </nav>
+
+    <!-- Polished Desktop Profile Trigger -->
+    <div class="mt-auto pt-3">
+      <div class="d-flex align-items-center justify-content-between px-2 mb-2">
+        <span class="small fw-semibold text-secondary-theme">Theme</span>
+        <button id="themeToggleDesktop" type="button" class="icon-pill-btn" style="width:34px;height:34px;" title="Toggle Light/Dark Mode" aria-label="Toggle Light/Dark Mode">
+          <i class="bi bi-moon-stars-fill"></i>
+        </button>
+      </div>
+      <button type="button" class="sidebar-profile-trigger" data-bs-toggle="modal" data-bs-target="#profileModal">
+        <span id="sidebarAvatar" class="profile-avatar">
+          NC
+          <span class="avatar-status-dot"></span>
+        </span>
+        <div class="min-w-0 flex-grow-1">
+          <div id="sidebarProfileName" class="fw-bold small text-truncate">Guest Member</div>
+          <div id="sidebarProfileMeta" class="text-muted-theme tabular-nums" style="font-size: 0.72rem;">BMI 22.7 · 2,200 kcal</div>
+        </div>
+        <i class="bi bi-chevron-right text-muted-theme small"></i>
+      </button>
+    </div>
+  </aside>
+
+  <!-- =====================================================================
+       MOBILE TOP BAR (below lg)
+       ===================================================================== -->
+  <header class="mobile-topbar d-lg-none px-3 py-2">
+    <div class="d-flex align-items-center justify-content-between">
+      <div class="d-flex align-items-center gap-2">
+        <span class="brand-mark" style="width:34px;height:34px;font-size:1rem;"><i class="bi bi-heart-pulse-fill"></i></span>
+        <span class="fw-bold fs-6">NutriCloud</span>
+      </div>
+      <div class="d-flex align-items-center gap-2">
+        <button id="themeToggleMobile" type="button" class="icon-pill-btn" aria-label="Toggle theme">
+          <i class="bi bi-moon-stars-fill"></i>
+        </button>
+        <button id="mobileAvatar" type="button" class="mobile-avatar-btn" data-bs-toggle="modal" data-bs-target="#profileModal" aria-label="Open profile and BMI settings">
+          NC
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       MAIN WORKSPACE
+       ===================================================================== -->
+  <main class="main-workspace py-3 py-lg-4">
+    <div class="container-xl px-3 px-md-4" style="max-width: 1080px;">
+
+      <!-- Desktop Contextual Header -->
+      <div class="d-none d-lg-flex align-items-center justify-content-between mb-4">
+        <div>
+          <h1 id="pageTitle" class="h4 fw-bold mb-0">Daily Health Overview</h1>
+          <p id="pageSubtitle" class="small text-secondary-theme mb-0">Synced via Cloud Firestore · Real-time metrics</p>
+        </div>
+        <div class="d-flex align-items-center gap-2">
+          <button type="button" class="btn-soft btn-sm" data-bs-toggle="modal" data-bs-target="#manualMealModal">
+            <i class="bi bi-plus-lg me-1"></i> Quick Meal
+          </button>
+          <span class="badge rounded-pill px-3 py-2 fw-semibold" style="background: var(--accent-green-soft); color: var(--accent-green);">
+            <i class="bi bi-cloud-check-fill me-1"></i> Cloud Ready
+          </span>
+        </div>
+      </div>
+
+      <!-- =================================================================
+           TAB 1: PERSONAL HYDRATION & NUTRITION DASHBOARD
+           ================================================================= -->
+      <section id="tab-dashboard" class="tab-pane-animated active">
+        <div class="row g-3 g-md-4">
+
+          <!-- Left / Main Bento Column -->
+          <div class="col-12 col-lg-8">
+            <!-- Hero Weekly Pill-Bar Card -->
+            <div class="bento-card stagger-item stagger-1 mb-3 mb-md-4">
+              <div class="d-flex align-items-center justify-content-between mb-2">
+                <span class="kpi-title">
+                  <span class="kpi-icon-dot icon-green"><i class="bi bi-activity"></i></span>
+                  Nutrition Intake
+                </span>
+                <select id="weeklyMonthSelect" class="month-select" aria-label="Select month">
+                  <option value="dec">December</option>
+                  <option value="nov">November</option>
+                </select>
+              </div>
+
+              <div class="d-flex flex-wrap align-items-end gap-4 mt-2">
+                <div>
+                  <div id="heroCalories" class="kpi-value tabular-nums">1,840</div>
+                  <div class="kpi-unit">kcal today</div>
+                </div>
+                <div>
+                  <div id="heroAvg" class="kpi-value tabular-nums">1.92</div>
+                  <div class="kpi-unit">L water avg</div>
+                </div>
+                <div class="ms-auto d-none d-sm-block text-end">
+                  <span class="badge rounded-pill px-3 py-2" style="background: var(--accent-green-soft); color: var(--accent-green);">
+                    <i class="bi bi-arrow-up-right me-1"></i> On target
+                  </span>
+                </div>
+              </div>
+
+              <!-- 9-Day Interactive Pill Bar Chart -->
+              <div id="weeklyBars" class="pill-chart-grid" role="list" aria-label="Daily nutrition bars"></div>
+            </div>
+
+            <!-- 2x2 Bento Metric Cards -->
+            <div class="row g-3 g-md-4">
+              <!-- Card 1: Calories Ring -->
+              <div class="col-6">
+                <div class="bento-card bento-card-interactive h-100 stagger-item stagger-2">
+                  <div class="kpi-title mb-3">
+                    <span class="kpi-icon-dot icon-orange"><i class="bi bi-fire"></i></span>
+                    <span>Calories</span>
+                  </div>
+                  <div class="d-flex align-items-end justify-content-between gap-2">
+                    <div>
+                      <div id="calValue" class="kpi-value tabular-nums">1,840</div>
+                      <div id="calGoalLabel" class="kpi-unit">/ 2,200 kcal</div>
+                    </div>
+                    <div class="ring-wrap">
+                      <svg class="ring-svg" viewBox="0 0 80 80">
+                        <circle class="ring-track" cx="40" cy="40" r="32" stroke="var(--accent-calorie-track)"></circle>
+                        <circle id="calRingProgress" class="ring-progress" cx="40" cy="40" r="32" stroke="var(--accent-calorie)" stroke-dasharray="201" stroke-dashoffset="35"></circle>
+                      </svg>
+                      <span id="calRingPct" class="ring-pct tabular-nums">84%</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Card 2: Water Ring + One-Tap Controls -->
+              <div class="col-6">
+                <div class="bento-card bento-card-interactive h-100 stagger-item stagger-3">
+                  <div class="d-flex align-items-center justify-content-between mb-3">
+                    <span class="kpi-title">
+                      <span class="kpi-icon-dot icon-blue"><i class="bi bi-droplet-fill"></i></span>
+                      <span>Water</span>
+                    </span>
+                  </div>
+                  <div class="d-flex align-items-end justify-content-between gap-2 mb-3">
+                    <div>
+                      <div id="waterValue" class="kpi-value tabular-nums">1,500</div>
+                      <div id="waterGoalLabel" class="kpi-unit">/ 2,500 ml</div>
+                    </div>
+                    <div class="ring-wrap">
+                      <svg class="ring-svg" viewBox="0 0 80 80">
+                        <circle class="ring-track" cx="40" cy="40" r="32" stroke="var(--accent-water-track)"></circle>
+                        <circle id="waterRingProgress" class="ring-progress" cx="40" cy="40" r="32" stroke="var(--accent-water)" stroke-dasharray="201" stroke-dashoffset="80"></circle>
+                      </svg>
+                      <span id="waterRingPct" class="ring-pct tabular-nums">60%</span>
+                    </div>
+                  </div>
+                  <div class="d-flex align-items-center gap-2">
+                    <button id="addWaterBtn" type="button" class="water-action-btn flex-grow-1">+250 ml</button>
+                    <button id="subWaterBtn" type="button" class="water-sub-btn" title="Undo 250 ml" aria-label="Remove 250 ml">
+                      <i class="bi bi-dash"></i>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Card 3: Macros Balance (Amber Bar Visual) -->
+              <div class="col-6">
+                <div class="bento-card bento-card-interactive h-100 stagger-item stagger-4">
+                  <div class="kpi-title mb-3">
+                    <span class="kpi-icon-dot icon-amber"><i class="bi bi-pie-chart-fill"></i></span>
+                    <span>Protein</span>
+                  </div>
+                  <div class="d-flex align-items-end justify-content-between gap-2">
+                    <div>
+                      <div id="macroProteinVal" class="kpi-value tabular-nums">86</div>
+                      <div class="kpi-unit">g · <span id="macroSplitText">C 210 · F 54</span></div>
+                    </div>
+                    <div class="amber-bars" aria-hidden="true">
+                      <span class="amber-bar dim" style="height: 22px;"></span>
+                      <span class="amber-bar dim" style="height: 34px;"></span>
+                      <span class="amber-bar" style="height: 28px;"></span>
+                      <span class="amber-bar" style="height: 48px;"></span>
+                      <span class="amber-bar dim" style="height: 32px;"></span>
+                      <span class="amber-bar dim" style="height: 18px;"></span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Card 4: Weight & BMI Spline (Green Curve Visual) -->
+              <div class="col-6">
+                <div class="bento-card bento-card-interactive h-100 stagger-item stagger-5" role="button" data-bs-toggle="modal" data-bs-target="#profileModal">
+                  <div class="d-flex align-items-center justify-content-between mb-3">
+                    <span class="kpi-title">
+                      <span class="kpi-icon-dot icon-green"><i class="bi bi-speedometer2"></i></span>
+                      <span>Weight</span>
+                    </span>
+                    <span id="bmiBadge" class="badge rounded-pill" style="background: var(--accent-green-soft); color: var(--accent-green); font-size: 0.68rem;">BMI 22.7</span>
+                  </div>
+                  <div class="d-flex align-items-end justify-content-between gap-2">
+                    <div>
+                      <div id="weightValue" class="kpi-value tabular-nums">68</div>
+                      <div class="kpi-unit">kg · <span id="weightStatusText">Normal</span></div>
+                    </div>
+                    <svg class="spline-svg" viewBox="0 0 100 54" aria-hidden="true">
+                      <defs>
+                        <linearGradient id="weightAreaGrad" x1="0" y1="0" x2="0" y2="1">
+                          <stop offset="0%" stop-color="#22c55e" stop-opacity="0.32" />
+                          <stop offset="100%" stop-color="#22c55e" stop-opacity="0" />
+                        </linearGradient>
+                      </defs>
+                      <path d="M4,42 C16,24 26,38 38,34 C50,30 58,8 70,22 C80,34 86,20 96,26 L96,52 L4,52 Z" fill="url(#weightAreaGrad)"></path>
+                      <path class="spline-path" d="M4,42 C16,24 26,38 38,34 C50,30 58,8 70,22 C80,34 86,20 96,26"></path>
+                    </svg>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Today's Meal Feed & Quick Triggers -->
+          <div class="col-12 col-lg-4">
+            <div class="bento-card h-100 d-flex flex-column stagger-item stagger-3">
+              <div class="d-flex align-items-center justify-content-between mb-3">
+                <div>
+                  <h2 class="h6 fw-bold mb-0">Today's Meals</h2>
+                  <small class="text-muted-theme"><span id="mealCountBadge">3</span> entries logged</small>
+                </div>
+                <button type="button" class="btn-soft btn-sm py-1 px-2" data-bs-toggle="modal" data-bs-target="#manualMealModal">
+                  <i class="bi bi-plus-lg"></i> Add
+                </button>
+              </div>
+
+              <div id="mealFeedList" class="d-flex flex-column gap-2 flex-grow-1"></div>
+
+              <div class="mt-3 pt-3" style="border-top: 1px solid var(--border-subtle);">
+                <div class="small fw-semibold text-secondary-theme mb-2">Quick AI Loggers</div>
+                <div class="row g-2">
+                  <div class="col-6">
+                    <button type="button" class="btn-soft w-100 btn-sm py-2" data-tab-target="tab-plate">
+                      <i class="bi bi-camera me-1"></i> Snap Plate
+                    </button>
+                  </div>
+                  <div class="col-6">
+                    <button type="button" class="btn-soft w-100 btn-sm py-2" data-tab-target="tab-voice">
+                      <i class="bi bi-mic me-1"></i> Speak Meal
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- =================================================================
+           TAB 2: FOOD LABEL & ALLERGEN SCANNER (Vision AI)
+           ================================================================= -->
+      <section id="tab-label" class="tab-pane-animated">
+        <div class="row g-3 g-md-4">
+          <div class="col-12 col-lg-6">
+            <div class="bento-card h-100">
+              <div class="d-flex align-items-center justify-content-between mb-3">
+                <span class="kpi-title">
+                  <span class="kpi-icon-dot icon-orange"><i class="bi bi-upc-scan"></i></span>
+                  Food Label Scanner
+                </span>
+                <span class="badge rounded-pill" style="background: var(--bg-card-subtle); color: var(--text-secondary);">Cloud Vision OCR</span>
+              </div>
+
+              <!-- Allergy Profile Chips -->
+              <div class="mb-3">
+                <label class="small fw-semibold text-secondary-theme d-block mb-2">Active Watchlist &amp; Allergens</label>
+                <div id="allergyChips" class="d-flex flex-wrap gap-2">
+                  <button type="button" class="allergy-chip active" data-allergen="Palm Oil">Palm Oil</button>
+                  <button type="button" class="allergy-chip active" data-allergen="Added Sugar">Hidden Sugar</button>
+                  <button type="button" class="allergy-chip active" data-allergen="Peanuts">Peanuts</button>
+                  <button type="button" class="allergy-chip" data-allergen="Gluten">Gluten</button>
+                  <button type="button" class="allergy-chip" data-allergen="Dairy">Dairy</button>
+                  <button type="button" class="allergy-chip" data-allergen="Soy">Soy</button>
+                </div>
+              </div>
+
+              <!-- Upload / Rear Camera Dropzone -->
+              <input id="labelInput" type="file" accept="image/*" capture="environment" class="d-none" />
+              <div id="labelDropzone" class="upload-zone mb-3">
+                <i class="bi bi-camera-fill fs-1 text-secondary-theme d-block mb-2"></i>
+                <div class="fw-bold mb-1">Snap or Upload Ingredients Label</div>
+                <p class="small text-muted-theme mb-0">JPG or PNG up to 4 MB · Processed in RAM</p>
+              </div>
+
+              <!-- Preview Stage with Scan Laser -->
+              <div id="labelPreviewWrap" class="preview-stage d-none mb-3">
+                <img id="labelPreviewImg" alt="Food label preview" />
+                <div id="labelScanBeam" class="scan-beam"></div>
+              </div>
+
+              <div class="d-flex flex-wrap gap-2">
+                <button id="scanLabelBtn" type="button" class="btn-nutri flex-grow-1">
+                  <i class="bi bi-shield-check me-1"></i> Scan Ingredients
+                </button>
+                <button id="labelDemoBtn" type="button" class="btn-soft">
+                  Try Sample Pack
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-12 col-lg-6">
+            <div class="bento-card h-100 d-flex flex-column">
+              <h2 class="h6 fw-bold mb-3">Ingredient Verdict</h2>
+
+              <div id="labelEmptyState" class="text-center my-auto py-5 text-muted-theme">
+                <i class="bi bi-shield-exclamation fs-1 d-block mb-2 opacity-50"></i>
+                <p class="small mb-0">Upload a snack wrapper or tap <strong>Try Sample Pack</strong> to inspect hidden sugars, palm oil, and personal allergens.</p>
+              </div>
+
+              <div id="labelResultCard" class="d-none">
+                <div id="labelVerdictBanner" class="verdict-banner verdict-red mb-3">
+                  <i id="labelVerdictIcon" class="bi bi-exclamation-octagon-fill fs-2"></i>
+                  <div>
+                    <div id="labelVerdictTitle" class="fw-bold">Red Flag Detected</div>
+                    <div id="labelVerdictSub" class="small opacity-75">3 concerning ingredients matched your watchlist</div>
+                  </div>
+                </div>
+
+                <div class="small fw-semibold text-secondary-theme mb-2">Flagged Ingredients</div>
+                <div id="labelFlagsList" class="d-flex flex-column gap-2 mb-3"></div>
+
+                <details class="mt-2">
+                  <summary class="small fw-semibold text-secondary-theme" style="cursor: pointer;">View Raw OCR Text</summary>
+                  <pre id="rawOcrText" class="mt-2 p-3 rounded-4 small mb-0" style="background: var(--bg-card-subtle); color: var(--text-secondary); white-space: pre-wrap;"></pre>
+                </details>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           TAB 3: MEAL PHOTO MACRO ANALYZER (Gemini API)
+           ================================================================= -->
+      <section id="tab-plate" class="tab-pane-animated">
+        <div class="row g-3 g-md-4">
+          <div class="col-12 col-lg-6">
+            <div class="bento-card h-100">
+              <div class="d-flex align-items-center justify-content-between mb-3">
+                <span class="kpi-title">
+                  <span class="kpi-icon-dot icon-green"><i class="bi bi-camera-fill"></i></span>
+                  Plate Macro Analyzer
+                </span>
+                <span class="badge rounded-pill" style="background: var(--bg-card-subtle); color: var(--text-secondary);">Gemini Vision</span>
+              </div>
+
+              <input id="plateInput" type="file" accept="image/*" capture="environment" class="d-none" />
+              <div id="plateDropzone" class="upload-zone mb-3">
+                <i class="bi bi-cloud-arrow-up-fill fs-1 text-secondary-theme d-block mb-2"></i>
+                <div class="fw-bold mb-1">Drop or Snap Your Meal Plate</div>
+                <p class="small text-muted-theme mb-0">Works on home-cooked thalis, bowls, and restaurant plates</p>
+              </div>
+
+              <div id="platePreviewWrap" class="preview-stage d-none mb-3">
+                <img id="platePreviewImg" alt="Meal plate preview" />
+                <div id="plateScanBeam" class="scan-beam"></div>
+              </div>
+
+              <div class="d-flex flex-wrap gap-2">
+                <button id="analyzePlateBtn" type="button" class="btn-nutri flex-grow-1">
+                  <i class="bi bi-stars me-1"></i> Estimate Macros
+                </button>
+                <button id="plateDemoBtn" type="button" class="btn-soft">
+                  Try Sample Thali
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-12 col-lg-6">
+            <div class="bento-card h-100 d-flex flex-column">
+              <h2 class="h6 fw-bold mb-3">Estimated Nutrition &amp; Swaps</h2>
+
+              <div id="plateEmptyState" class="text-center my-auto py-5 text-muted-theme">
+                <i class="bi bi-egg-fried fs-1 d-block mb-2 opacity-50"></i>
+                <p class="small mb-0">Upload a meal photo or tap <strong>Try Sample Thali</strong> to calculate calories, macros, and healthier swaps.</p>
+              </div>
+
+              <div id="plateResultCard" class="d-none">
+                <div class="d-flex align-items-center justify-content-between mb-3">
+                  <div>
+                    <div id="plateDishName" class="fw-bold fs-5">Home-Style Dal, Rice &amp; Paneer</div>
+                    <small class="text-muted-theme">Estimated single-plate serving</small>
+                  </div>
+                  <div class="text-end">
+                    <div id="plateKcal" class="fw-bold fs-4 tabular-nums" style="color: var(--accent-calorie);">540</div>
+                    <small class="text-muted-theme">kcal</small>
+                  </div>
+                </div>
+
+                <div class="row g-2 mb-3">
+                  <div class="col-4">
+                    <div class="p-3 rounded-4 text-center" style="background: var(--bg-card-subtle);">
+                      <div id="plateProtein" class="fw-bold fs-5 tabular-nums">24g</div>
+                      <small class="text-muted-theme">Protein</small>
+                    </div>
+                  </div>
+                  <div class="col-4">
+                    <div class="p-3 rounded-4 text-center" style="background: var(--bg-card-subtle);">
+                      <div id="plateCarbs" class="fw-bold fs-5 tabular-nums">68g</div>
+                      <small class="text-muted-theme">Carbs</small>
+                    </div>
+                  </div>
+                  <div class="col-4">
+                    <div class="p-3 rounded-4 text-center" style="background: var(--bg-card-subtle);">
+                      <div id="plateFat" class="fw-bold fs-5 tabular-nums">16g</div>
+                      <small class="text-muted-theme">Fat</small>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="p-3 rounded-4 mb-3" style="background: var(--accent-green-soft); border: 1px solid rgba(34, 197, 94, 0.25);">
+                  <div class="small fw-bold mb-2" style="color: var(--accent-green);">
+                    <i class="bi bi-lightbulb-fill me-1"></i> Healthier Swaps
+                  </div>
+                  <ul id="plateSwapsList" class="small mb-0 ps-3"></ul>
+                </div>
+
+                <button id="logPlateBtn" type="button" class="btn-nutri w-100">
+                  <i class="bi bi-check2-circle me-1"></i> Log to Today's Dashboard
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           TAB 4: VOICE MEAL & CALORIE LOGGER (Speech-to-Text + Gemini)
+           ================================================================= -->
+      <section id="tab-voice" class="tab-pane-animated">
+        <div class="row g-3 g-md-4">
+          <div class="col-12 col-lg-5">
+            <div class="bento-card h-100 text-center d-flex flex-column justify-content-center py-4">
+              <div class="mb-3">
+                <span class="badge rounded-pill px-3 py-2" style="background: var(--accent-water-track); color: var(--accent-water);">
+                  Speech-to-Text · 15s Free-Tier Cap
+                </span>
+              </div>
+
+              <div class="mic-stage my-3">
+                <svg class="mic-countdown-svg" viewBox="0 0 148 148">
+                  <circle cx="74" cy="74" r="66" fill="none" stroke="var(--border-subtle)" stroke-width="6"></circle>
+                  <circle id="voiceRingProgress" cx="74" cy="74" r="66" fill="none" stroke="var(--accent-green)" stroke-width="6" stroke-linecap="round" stroke-dasharray="415" stroke-dashoffset="0"></circle>
+                </svg>
+                <button id="voiceMicBtn" type="button" class="mic-btn" aria-label="Start or stop voice meal recording">
+                  <i class="bi bi-mic-fill"></i>
+                </button>
+              </div>
+
+              <div id="voiceTimerDisplay" class="fw-bold fs-4 tabular-nums mb-1">00:15</div>
+              <p id="voiceStatusText" class="small text-secondary-theme mb-3">
+                Tap to speak — e.g. <em>"Two rotis, one bowl of moong dal, and an apple"</em>
+              </p>
+
+              <div id="voiceWaveBars" class="voice-wave mb-4" aria-hidden="true">
+                <span class="wave-bar"></span>
+                <span class="wave-bar"></span>
+                <span class="wave-bar"></span>
+                <span class="wave-bar"></span>
+                <span class="wave-bar"></span>
+                <span class="wave-bar"></span>
+                <span class="wave-bar"></span>
+              </div>
+
+              <div>
+                <button id="voiceDemoBtn" type="button" class="btn-soft btn-sm">
+                  <i class="bi bi-play-circle me-1"></i> Simulate Voice Log
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-12 col-lg-7">
+            <div class="bento-card h-100 d-flex flex-column">
+              <h2 class="h6 fw-bold mb-3">Parsed Meal Breakdown</h2>
+
+              <div id="voiceEmptyState" class="text-center my-auto py-5 text-muted-theme">
+                <i class="bi bi-soundwave fs-1 d-block mb-2 opacity-50"></i>
+                <p class="small mb-0">Record a meal or tap <strong>Simulate Voice Log</strong> to review recognized food items before saving to Firestore.</p>
+              </div>
+
+              <div id="voiceResultCard" class="d-none">
+                <div class="p-3 rounded-4 mb-3" style="background: var(--bg-card-subtle);">
+                  <div class="small text-muted-theme mb-1">Transcript</div>
+                  <div id="voiceTranscript" class="fw-semibold"></div>
+                </div>
+
+                <div class="small fw-semibold text-secondary-theme mb-2">Recognized Items (Tap &times; to remove)</div>
+                <div id="voiceItemsList" class="d-flex flex-column gap-2 mb-3"></div>
+
+                <div class="d-flex align-items-center justify-content-between p-3 rounded-4 mb-3" style="background: var(--bg-card-subtle);">
+                  <span class="fw-semibold">Total to Log</span>
+                  <span id="voiceTotalKcal" class="fw-bold fs-5 tabular-nums" style="color: var(--accent-calorie);">0 kcal</span>
+                </div>
+
+                <button id="saveVoiceBtn" type="button" class="btn-nutri w-100">
+                  <i class="bi bi-cloud-upload-fill me-1"></i> Confirm &amp; Save to Dashboard
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- =====================================================================
+       MOBILE FLOATING BOTTOM DOCK (below lg)
+       ===================================================================== -->
+  <nav class="mobile-dock d-flex d-lg-none" aria-label="Mobile navigation">
+    <button type="button" class="dock-btn active" data-tab-target="tab-dashboard">
+      <i class="bi bi-grid-1x2-fill"></i>
+      <span>Home</span>
+    </button>
+    <button type="button" class="dock-btn" data-tab-target="tab-label">
+      <i class="bi bi-upc-scan"></i>
+      <span>Label</span>
+    </button>
+    <button type="button" class="dock-btn" data-tab-target="tab-plate">
+      <i class="bi bi-camera-fill"></i>
+      <span>Plate</span>
+    </button>
+    <button type="button" class="dock-btn" data-tab-target="tab-voice">
+      <i class="bi bi-mic-fill"></i>
+      <span>Voice</span>
+    </button>
+  </nav>
+
+  <!-- =====================================================================
+       MODAL 1: POLISHED PROFILE, LIVE BMI GAUGE & GOALS SHEET
+       ===================================================================== -->
+  <div class="modal fade" id="profileModal" tabindex="-1" aria-labelledby="profileModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable profile-modal-dialog">
+      <div class="modal-content profile-modal-content">
+        <!-- Mobile Bottom-Sheet Grabber -->
+        <div class="sheet-grabber d-sm-none"></div>
+
+        <div class="modal-header border-0 px-4 pt-3 pb-2">
+          <div>
+            <h5 id="profileModalLabel" class="modal-title fw-bold mb-0">Health Profile &amp; Targets</h5>
+            <small class="text-muted-theme">Syncs across Dashboard, Label Scanner &amp; Cloud Firestore</small>
+          </div>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+
+        <div class="modal-body px-4 py-2">
+          <div class="row g-3">
+
+            <!-- LEFT COLUMN: Identity, Cloud Sync & Live BMI Gauge -->
+            <div class="col-12 col-md-5 d-flex flex-column gap-3">
+
+              <!-- Identity Card -->
+              <div class="profile-panel">
+                <div class="d-flex align-items-center gap-3 mb-3">
+                  <div id="profileAvatarPreview" class="profile-avatar profile-avatar-lg">
+                    NC
+                    <span class="avatar-status-dot"></span>
+                  </div>
+                  <div class="min-w-0 flex-grow-1">
+                    <label for="inputDisplayName" class="small text-muted-theme d-block mb-1" style="font-size: 0.72rem;">Display Name</label>
+                    <input id="inputDisplayName" type="text" class="form-control form-control-sm fw-bold" value="Guest Member" maxlength="28" placeholder="Your name" />
+                  </div>
+                </div>
+
+                <div class="d-flex align-items-center justify-content-between pt-2" style="border-top: 1px solid var(--border-subtle);">
+                  <span class="small fw-semibold text-secondary-theme">
+                    <i class="bi bi-cloud-check-fill me-1" style="color: var(--accent-green);"></i> Local Preview
+                  </span>
+                  <button id="googleSignInPreviewBtn" type="button" class="btn-soft btn-sm py-1 px-2" style="font-size: 0.74rem;">
+                    <i class="bi bi-google me-1"></i> Connect Cloud
+                  </button>
+                </div>
+              </div>
+
+              <!-- Live BMI Gauge Card -->
+              <div class="profile-panel flex-grow-1 d-flex flex-column justify-content-between">
+                <div>
+                  <div class="d-flex align-items-center justify-content-between mb-1">
+                    <span class="small fw-bold">Live BMI Index</span>
+                    <span id="liveBmiTag" class="badge rounded-pill" style="background: var(--accent-green-soft); color: var(--accent-green);">Normal</span>
+                  </div>
+
+                  <div class="d-flex align-items-baseline gap-2">
+                    <span id="liveBmiValue" class="kpi-value tabular-nums">22.7</span>
+                    <span class="kpi-unit">kg/m&sup2;</span>
+                  </div>
+
+                  <!-- Animated Color Spectrum Bar -->
+                  <div class="bmi-scale-track">
+                    <div id="bmiPointer" class="bmi-scale-pointer"></div>
+                  </div>
+                  <div class="d-flex justify-content-between text-muted-theme tabular-nums" style="font-size: 0.68rem;">
+                    <span>15</span>
+                    <span>18.5</span>
+                    <span>25</span>
+                    <span>30</span>
+                    <span>35+</span>
+                  </div>
+                </div>
+
+                <div class="mt-3 pt-2 small text-secondary-theme" style="border-top: 1px solid var(--border-subtle); font-size: 0.76rem;">
+                  Healthy range for your height: <strong id="liveIdealRange" class="tabular-nums text-primary-emphasis">55–75 kg</strong>
+                </div>
+              </div>
+
+              <!-- Quick Theme Switch -->
+              <div class="profile-panel py-2 px-3">
+                <div class="d-flex align-items-center justify-content-between gap-2">
+                  <span class="small fw-semibold">Appearance</span>
+                  <div class="theme-segment" style="width: 152px;">
+                    <button type="button" class="theme-seg-btn" data-theme-choice="light">
+                      <i class="bi bi-sun-fill me-1"></i>Light
+                    </button>
+                    <button type="button" class="theme-seg-btn" data-theme-choice="dark">
+                      <i class="bi bi-moon-fill me-1"></i>Dark
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+
+            <!-- RIGHT COLUMN: Metrics, Smart Goal Presets & Watchlist -->
+            <div class="col-12 col-md-7 d-flex flex-column gap-3">
+
+              <!-- Body Metrics -->
+              <div class="profile-panel">
+                <div class="small fw-bold mb-2">Body Measurements</div>
+                <div class="row g-2">
+                  <div class="col-6">
+                    <div class="metric-input-tile">
+                      <label for="inputWeight" class="small text-muted-theme d-block" style="font-size: 0.72rem;">Weight (kg)</label>
+                      <input id="inputWeight" type="number" class="tabular-nums" value="68" min="30" max="250" step="0.5" />
+                    </div>
+                  </div>
+                  <div class="col-6">
+                    <div class="metric-input-tile">
+                      <label for="inputHeight" class="small text-muted-theme d-block" style="font-size: 0.72rem;">Height (cm)</label>
+                      <input id="inputHeight" type="number" class="tabular-nums" value="173" min="100" max="230" />
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Smart Goal Presets + Daily Targets -->
+              <div class="profile-panel">
+                <div class="d-flex align-items-center justify-content-between mb-2">
+                  <span class="small fw-bold">Daily Nutrition Targets</span>
+                  <span class="text-muted-theme" style="font-size: 0.72rem;">Tap a preset or edit</span>
+                </div>
+
+                <div class="preset-pill-grid mb-3">
+                  <button type="button" class="goal-preset-btn" data-preset="cut">
+                    Fat Loss
+                    <span>Deficit</span>
+                  </button>
+                  <button type="button" class="goal-preset-btn active" data-preset="maintain">
+                    Balanced
+                    <span>Maintain</span>
+                  </button>
+                  <button type="button" class="goal-preset-btn" data-preset="gain">
+                    Lean Gain
+                    <span>Surplus</span>
+                  </button>
+                </div>
+
+                <div class="row g-2">
+                  <div class="col-6">
+                    <div class="metric-input-tile">
+                      <label for="inputCalGoal" class="small text-muted-theme d-block" style="font-size: 0.72rem;">
+                        <i class="bi bi-fire me-1" style="color: var(--accent-calorie);"></i>Calories (kcal)
+                      </label>
+                      <input id="inputCalGoal" type="number" class="tabular-nums" value="2200" min="1000" max="5000" step="50" />
+                    </div>
+                  </div>
+                  <div class="col-6">
+                    <div class="metric-input-tile">
+                      <label for="inputWaterGoal" class="small text-muted-theme d-block" style="font-size: 0.72rem;">
+                        <i class="bi bi-droplet-fill me-1" style="color: var(--accent-water);"></i>Water (ml)
+                      </label>
+                      <input id="inputWaterGoal" type="number" class="tabular-nums" value="2500" min="1000" max="6000" step="250" />
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Synced Allergen & Watchlist Chips -->
+              <div class="profile-panel">
+                <div class="d-flex align-items-center justify-content-between mb-2">
+                  <span class="small fw-bold">Allergen &amp; Additive Watchlist</span>
+                  <span class="text-muted-theme" style="font-size: 0.72rem;">Synced with Label Scanner</span>
+                </div>
+                <div id="profileAllergyChips" class="d-flex flex-wrap gap-2">
+                  <button type="button" class="allergy-chip active" data-allergen="Palm Oil">Palm Oil</button>
+                  <button type="button" class="allergy-chip active" data-allergen="Added Sugar">Hidden Sugar</button>
+                  <button type="button" class="allergy-chip active" data-allergen="Peanuts">Peanuts</button>
+                  <button type="button" class="allergy-chip" data-allergen="Gluten">Gluten</button>
+                  <button type="button" class="allergy-chip" data-allergen="Dairy">Dairy</button>
+                  <button type="button" class="allergy-chip" data-allergen="Soy">Soy</button>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-footer border-0 px-4 pt-2 pb-4 d-flex justify-content-between align-items-center">
+          <button type="button" class="btn-soft" data-bs-dismiss="modal">Close</button>
+          <button id="saveProfileBtn" type="button" class="btn-nutri px-4" data-bs-dismiss="modal">
+            <i class="bi bi-check2 me-1"></i> Save Profile
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MODAL 2: QUICK MANUAL MEAL LOG
+       ===================================================================== -->
+  <div class="modal fade" id="manualMealModal" tabindex="-1" aria-labelledby="manualMealModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content p-2">
+        <div class="modal-header border-0 pb-1">
+          <h5 id="manualMealModalLabel" class="modal-title fw-bold">Quick Add Meal</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <div class="mb-3">
+            <label for="manualName" class="form-label small fw-semibold">Meal Name</label>
+            <input id="manualName" type="text" class="form-control" placeholder="e.g., Paneer Bhurji &amp; 2 Rotis" />
+          </div>
+          <div class="row g-2">
+            <div class="col-6">
+              <label for="manualKcal" class="form-label small fw-semibold">Calories (kcal)</label>
+              <input id="manualKcal" type="number" class="form-control" value="380" min="1" />
+            </div>
+            <div class="col-6">
+              <label for="manualProtein" class="form-label small fw-semibold">Protein (g)</label>
+              <input id="manualProtein" type="number" class="form-control" value="22" min="0" />
+            </div>
+            <div class="col-6">
+              <label for="manualCarbs" class="form-label small fw-semibold">Carbs (g)</label>
+              <input id="manualCarbs" type="number" class="form-control" value="42" min="0" />
+            </div>
+            <div class="col-6">
+              <label for="manualFat" class="form-label small fw-semibold">Fat (g)</label>
+              <input id="manualFat" type="number" class="form-control" value="12" min="0" />
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer border-0 pt-1">
+          <button type="button" class="btn-soft" data-bs-dismiss="modal">Cancel</button>
+          <button id="saveManualMealBtn" type="button" class="btn-nutri" data-bs-dismiss="modal">Log Meal</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
