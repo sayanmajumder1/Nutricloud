@@ -1,0 +1,32 @@
+# Python caches & virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Environment variables & GCP/Firebase service account keys
+.env
+.env.*
+!.env.example
+*.json
+!app/data/*.json
+
+# Git, IDE & OS artifacts
+.git/
+.gitignore
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+
+# Documentation & tests
+*.md
+tests/

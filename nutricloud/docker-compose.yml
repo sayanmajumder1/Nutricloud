@@ -1,0 +1,14 @@
+services:
+  nutricloud-api:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: nutricloud-api
+    ports:
+      - "8080:8080"
+    env_file:
+      - .env
+    environment:
+      - PORT=8080
+      - ENVIRONMENT=production
+    restart: unless-stopped
