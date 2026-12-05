@@ -80,7 +80,7 @@ body {
   transition: background-color 0.32s ease, color 0.32s ease;
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
-  padding-bottom: 92px;
+  padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px));
 }
 
 @media (min-width: 992px) {
@@ -99,6 +99,10 @@ body {
 
 .text-muted-theme {
   color: var(--text-muted) !important;
+}
+
+[data-theme="dark"] .text-primary-emphasis {
+  color: var(--text-primary) !important;
 }
 
 /* ==========================================================================
@@ -160,25 +164,40 @@ body {
   margin-bottom: 6px;
 }
 
-.sidebar-nav-btn i {
-  font-size: 1.15rem;
-  transition: transform 0.24s var(--ease-spring);
+.sidebar-nav-btn .nav-icon-wrap {
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  font-size: 1.08rem;
+  transition: transform 0.28s var(--ease-spring), background-color 0.25s ease, color 0.25s ease;
 }
 
 .sidebar-nav-btn:hover {
   background: var(--bg-card-subtle);
   color: var(--text-primary);
+  transform: translateX(2px);
+}
+
+.sidebar-nav-btn:active {
+  transform: scale(0.98);
 }
 
 .sidebar-nav-btn.active {
-  background: linear-gradient(135deg, rgba(34, 197, 94, 0.16), rgba(182, 245, 66, 0.14));
-  border-color: rgba(34, 197, 94, 0.26);
+  background: linear-gradient(135deg, rgba(34, 197, 94, 0.15), rgba(182, 245, 66, 0.12));
+  border-color: rgba(34, 197, 94, 0.28);
   color: var(--text-primary);
+  font-weight: 700;
 }
 
-.sidebar-nav-btn.active i {
-  color: var(--accent-green);
-  transform: scale(1.08);
+.sidebar-nav-btn.active .nav-icon-wrap {
+  background: linear-gradient(135deg, var(--bar-active-top), var(--bar-active-bottom));
+  color: #081c0d;
+  transform: scale(1.06);
+  box-shadow: 0 4px 12px rgba(34, 197, 94, 0.3);
 }
 
 /* Mobile Topbar */
@@ -187,59 +206,161 @@ body {
   top: 0;
   z-index: 1020;
   background: var(--glass-bg);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
   border-bottom: 1px solid var(--border-subtle);
+  padding-top: max(8px, env(safe-area-inset-top, 8px));
 }
 
-/* Mobile Floating Bottom Dock */
+/* ==========================================================================
+   Floating Mobile Bottom Navigation Dock (All Screen Sizes + Spring Pill)
+   ========================================================================== */
 .mobile-dock {
   position: fixed;
   left: 50%;
-  bottom: 14px;
+  bottom: calc(12px + env(safe-area-inset-bottom, 0px));
   transform: translateX(-50%);
-  width: calc(100% - 28px);
-  max-width: 440px;
-  background: var(--glass-bg);
-  backdrop-filter: blur(22px);
-  -webkit-backdrop-filter: blur(22px);
-  border: 1px solid var(--border-strong);
-  border-radius: 26px;
+  width: calc(100% - 24px);
+  max-width: 430px;
+  height: 66px;
   padding: 6px;
-  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.16);
+  border-radius: 26px;
+  background: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(24px) saturate(190%);
+  -webkit-backdrop-filter: blur(24px) saturate(190%);
+  border: 1px solid rgba(15, 23, 42, 0.09);
+  box-shadow:
+    0 16px 38px rgba(15, 23, 42, 0.14),
+    0 2px 8px rgba(15, 23, 42, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  display: flex;
+  align-items: stretch;
+  gap: 4px;
   z-index: 1040;
+  isolation: isolate;
+  -webkit-tap-highlight-color: transparent;
+}
+
+[data-theme="dark"] .mobile-dock {
+  background: rgba(20, 23, 28, 0.86);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  box-shadow:
+    0 18px 44px rgba(0, 0, 0, 0.62),
+    0 2px 10px rgba(0, 0, 0, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.09);
+}
+
+/* Sliding Spring Pill Behind Active Tab */
+.dock-indicator {
+  position: absolute;
+  top: 6px;
+  bottom: 6px;
+  left: 0;
+  width: 0;
+  border-radius: 20px;
+  background: #111418;
+  box-shadow: 0 6px 18px rgba(17, 20, 24, 0.24);
+  transition:
+    transform 0.44s cubic-bezier(0.22, 1.16, 0.36, 1),
+    width 0.36s cubic-bezier(0.22, 1.16, 0.36, 1),
+    background 0.28s ease;
+  pointer-events: none;
+  z-index: 1;
+  will-change: transform, width;
+}
+
+/* Glowing Emerald Micro-Bar at Bottom of Active Pill */
+.dock-indicator::after {
+  content: "";
+  position: absolute;
+  bottom: 4px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 14px;
+  height: 3px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--bar-active-top), var(--bar-active-bottom));
+}
+
+[data-theme="dark"] .dock-indicator {
+  background: linear-gradient(135deg, rgba(182, 245, 66, 0.2), rgba(34, 197, 94, 0.16));
+  border: 1px solid rgba(182, 245, 66, 0.36);
+  box-shadow: 0 6px 20px rgba(34, 197, 94, 0.2);
+}
+
+.dock-indicator.no-animate {
+  transition: none !important;
 }
 
 .dock-btn {
-  flex: 1;
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 48px;
   border: none;
   background: transparent;
-  color: var(--text-muted);
-  padding: 8px 4px;
+  color: var(--text-secondary);
   border-radius: 20px;
+  padding: 4px 2px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 3px;
-  font-size: 0.7rem;
+  gap: 2px;
+  position: relative;
+  z-index: 2;
+  cursor: pointer;
+  user-select: none;
+  transition: color 0.26s ease, transform 0.18s var(--ease-spring);
+}
+
+.dock-btn:active {
+  transform: scale(0.91);
+}
+
+.dock-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.18rem;
+  line-height: 1;
+  transition: transform 0.36s cubic-bezier(0.22, 1.25, 0.36, 1);
+}
+
+.dock-label {
+  font-size: 0.69rem;
   font-weight: 600;
-  transition: all 0.28s var(--ease-spring);
+  letter-spacing: 0.01em;
+  line-height: 1.1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+  transition: transform 0.28s var(--ease-spring), opacity 0.24s ease;
 }
 
-.dock-btn i {
-  font-size: 1.2rem;
-  transition: transform 0.28s var(--ease-spring);
-}
-
+/* Active State Styling */
 .dock-btn.active {
-  background: var(--text-primary);
-  color: var(--bg-card);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  color: #ffffff;
 }
 
-.dock-btn.active i {
-  transform: translateY(-1px) scale(1.06);
+[data-theme="dark"] .dock-btn.active {
+  color: var(--bar-active-top);
+}
+
+.dock-btn.active .dock-icon {
+  transform: translateY(-1.5px) scale(1.1);
+  animation: dockIconPop 0.42s cubic-bezier(0.22, 1.3, 0.36, 1);
+}
+
+.dock-btn.active .dock-label {
+  font-weight: 700;
+  transform: translateY(-1px);
+}
+
+@keyframes dockIconPop {
+  0% { transform: scale(0.84) translateY(2px); }
+  55% { transform: scale(1.18) translateY(-3px); }
+  100% { transform: scale(1.1) translateY(-1.5px); }
 }
 
 /* Theme & Utility Icon Buttons */
@@ -915,8 +1036,6 @@ body {
   to { opacity: 1; transform: translateY(0) scale(1); }
 }
 
-
-
 /* ==========================================================================
    Polished Responsive Profile Section (Desktop Bento + Mobile Bottom Sheet)
    ========================================================================== */
@@ -1175,4 +1294,148 @@ body {
   color: var(--text-primary);
   width: 100%;
   outline: none;
+}
+
+/* ==========================================================================
+   Responsive Breakpoints for All Mobile & Tablet Viewports
+   ========================================================================== */
+
+/* Ultra-compact devices (<= 360px: Galaxy Z Fold cover, small Androids) */
+@media (max-width: 360px) {
+  .mobile-dock {
+    width: calc(100% - 16px);
+    height: 60px;
+    padding: 5px;
+    border-radius: 22px;
+    gap: 2px;
+  }
+
+  .dock-indicator,
+  .dock-btn {
+    border-radius: 17px;
+  }
+
+  .dock-icon {
+    font-size: 1.06rem;
+  }
+
+  .dock-label {
+    font-size: 0.62rem;
+  }
+}
+
+/* Tablets & Landscape Phones (576px to 991.98px) */
+@media (min-width: 576px) and (max-width: 991.98px) {
+  .mobile-dock {
+    max-width: 470px;
+    height: 70px;
+    bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+    padding: 7px;
+    border-radius: 28px;
+  }
+
+  .dock-icon {
+    font-size: 1.24rem;
+  }
+
+  .dock-label {
+    font-size: 0.74rem;
+  }
+}
+
+/* Accessibility: Respect Reduced Motion Settings */
+@media (prefers-reduced-motion: reduce) {
+  .dock-indicator,
+  .dock-btn,
+  .dock-icon,
+  .dock-label,
+  .sidebar-nav-btn,
+  .scan-beam,
+  .mic-btn,
+  .wave-bar,
+  .tab-pane-animated,
+  .stagger-item {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+/* ==========================================================================
+   Empty Weight State, Refined Account Panel & Permission Consent Modal
+   ========================================================================== */
+.avatar-status-dot.status-offline {
+  background: var(--text-muted);
+}
+
+.spline-path.spline-empty {
+  stroke: var(--border-strong);
+  stroke-dasharray: 5 5;
+  stroke-width: 2;
+  filter: none;
+}
+
+.profile-account-meta {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 14px;
+  padding: 10px 12px;
+}
+
+.auth-consent-dialog {
+  max-width: 460px;
+}
+
+.consent-box {
+  background: var(--bg-card-subtle);
+  border: 1px solid var(--border-strong);
+  border-radius: 16px;
+  padding: 12px 14px;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.consent-box:has(input:checked) {
+  border-color: rgba(34, 197, 94, 0.55);
+  background: var(--accent-green-soft);
+}
+
+.auth-divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.auth-divider::before,
+.auth-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--border-subtle);
+}
+
+@media (max-width: 575.98px) {
+  #authConsentModal .modal-dialog {
+    margin: 0;
+    max-width: 100%;
+    min-height: 100%;
+    display: flex;
+    align-items: flex-end;
+  }
+
+  #authConsentModal.fade .modal-dialog {
+    transform: translateY(48px);
+    transition: transform 0.34s var(--ease-spring);
+  }
+
+  #authConsentModal.show .modal-dialog {
+    transform: translateY(0);
+  }
+
+  #authConsentModal .profile-modal-content {
+    border-radius: 28px 28px 0 0;
+    border-bottom: none;
+    max-height: 92dvh;
+    width: 100%;
+  }
 }

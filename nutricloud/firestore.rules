@@ -7,17 +7,18 @@ service cloud.firestore {
       return request.auth != null && request.auth.uid == userId;
     }
 
-    function validNumber(field, minVal, maxVal) {
+ function validNumber(field, minVal, maxVal) {
       return !(field in request.resource.data)
+        || request.resource.data[field] == null
         || (request.resource.data[field] is number
             && request.resource.data[field] >= minVal
             && request.resource.data[field] <= maxVal);
     }
 
-    match /users/{userId} {
+   match /users/{userId} {
       allow read, write: if isOwner(userId);
 
-      // User profile, BMI metrics, daily goals, and allergen watchlist
+      // User profile, email, explicit consent, BMI metrics, targets & allergens
       match /profile/metrics {
         allow read: if isOwner(userId);
         allow write: if isOwner(userId)
@@ -28,9 +29,17 @@ service cloud.firestore {
           && (!('displayName' in request.resource.data)
               || (request.resource.data.displayName is string
                   && request.resource.data.displayName.size() <= 40))
+          && (!('email' in request.resource.data)
+              || (request.resource.data.email is string
+                  && request.resource.data.email.size() <= 120))
+          && (!('consentAccepted' in request.resource.data)
+              || request.resource.data.consentAccepted is bool)
           && (!('allergies' in request.resource.data)
               || (request.resource.data.allergies is list
-                  && request.resource.data.allergies.size() <= 20));
+                  && request.resource.data.allergies.size() <= 20))
+          && (!('weight_history' in request.resource.data)
+              || (request.resource.data.weight_history is list
+                  && request.resource.data.weight_history.size() <= 30));
       }
 
       // Daily nutrition & hydration summary keyed by YYYY-MM-DD
