@@ -4,7 +4,7 @@
  * Zero dummy data · Permission + Email Consent Gate · Live Firebase Sync
  * ============================================================================
  */
-
+import { initIntroScreens } from "./intro.js";
 import {
   isFirebaseConfigured,
   initAuthSession,
@@ -23,6 +23,107 @@ import {
   addMealToCloud,
   deleteMealFromCloud,
 } from "./dashboard.js";
+
+
+
+/* ============================================================================
+   FULL-PAGE SKELETON CONTROLLER
+   ============================================================================ */
+const SKEL_START_TIME = performance.now();
+const SKEL_MIN_VISIBLE_MS = 380;
+const SKEL_FAILSAFE_MS = 2800;
+let skeletonHidden = false;
+let skelDelayTimer = null;
+let skelCleanupTimer = null;
+let failsafeTimer = null;
+let tabSkeletonTimer = null;
+
+function clearSkeletonTimers() {
+  window.clearTimeout(skelDelayTimer);
+  window.clearTimeout(skelCleanupTimer);
+  window.clearTimeout(tabSkeletonTimer);
+}
+
+
+
+
+function syncSkeletonTab(tabId) {
+  const activeTab =
+    tabId ||
+    document.querySelector(".tab-pane-animated.active")?.id ||
+    "tab-dashboard";
+
+  document.querySelectorAll("#appSkeletonLoader .skel-tab-pane").forEach((pane) => {
+    pane.classList.toggle("d-none", pane.dataset.skelTab !== activeTab);
+  });
+}
+
+
+
+export function showPageSkeleton(tabId) {
+  const el = document.getElementById("appSkeletonLoader");
+  if (!el) return;
+  clearSkeletonTimers();
+  syncSkeletonTab(tabId);
+  skeletonHidden = false;
+  el.classList.remove("d-none", "is-hidden");
+  document.body.classList.add("app-loading");
+}
+
+
+window.previewNutriSkeleton = (durationMs = 2000, tabId) => {
+  showPageSkeleton(tabId);
+  window.setTimeout(() => hidePageSkeleton(), durationMs);
+};
+
+export function hidePageSkeleton() {
+  if (skeletonHidden) return;
+  const el = document.getElementById("appSkeletonLoader");
+  if (!el) {
+    document.body.classList.remove("app-loading");
+    return;
+  }
+ 
+  window.clearTimeout(failsafeTimer); 
+  skeletonHidden = true;
+  const elapsed = performance.now() - SKEL_START_TIME;
+  const remaining = Math.max(0, SKEL_MIN_VISIBLE_MS - elapsed);
+
+  skelDelayTimer = window.setTimeout(() => {
+    el.classList.add("is-hidden");
+    document.body.classList.remove("app-loading");
+
+    skelCleanupTimer = window.setTimeout(() => {
+      if (skeletonHidden) el.classList.add("d-none");
+    }, 360);
+  }, remaining);
+}
+
+
+
+
+
+function triggerTabSkeleton(tabId, durationMs = 350) {
+  showPageSkeleton(tabId);
+  tabSkeletonTimer = window.setTimeout(() => {
+    hidePageSkeleton(true);
+  }, durationMs);
+}
+
+/*window.previewNutriSkeleton = (durationMs = 2000, tabId) => {
+  showPageSkeleton(tabId);
+  window.setTimeout(() => hidePageSkeleton(), durationMs);
+};*/
+
+
+// DevTools helper to preview the skeleton anytime
+window.previewNutriSkeleton = (durationMs = 2000, tabId) => {
+  showPageSkeleton(tabId);
+  tabSkeletonTimer = window.setTimeout(() => hidePageSkeleton(true), durationMs);
+};
+
+
+
 
 /* ============================================================================
    SECTION 1: CLOUD RUN AI BACKEND HOOKS (LEFT BLANK UNTIL FASTAPI DEPLOY)
@@ -391,8 +492,12 @@ function resetVisitorState() {
 function initFirebaseCloudSync() {
   if (!isFirebaseConfigured) {
     resetVisitorState();
+    hidePageSkeleton();
     return;
   }
+
+
+
 
   initAuthSession((user) => {
     if (state.unsubscribeCloud) {
@@ -402,6 +507,7 @@ function initFirebaseCloudSync() {
 
     if (!user) {
       resetVisitorState();
+      hidePageSkeleton();
       return;
     }
 
@@ -437,6 +543,7 @@ function initFirebaseCloudSync() {
         syncAllergyChipsUI();
         syncProfileFormInputs();
         renderDashboardKPIs();
+         hidePageSkeleton();
       },
 
       onTodaySummary(summary) {
@@ -486,33 +593,58 @@ function initFirebaseCloudSync() {
 /* ============================================================================
    SECTION 6: THEME SWITCHER & 4-TAB SLIDING DOCK NAVIGATION
    ============================================================================ */
-function applyTheme(theme) {
-  document.documentElement.setAttribute("data-theme", theme);
-  localStorage.setItem("nutricloud-theme", theme);
+let themeInitialized = false;
 
-  const iconClass = theme === "dark" ? "bi-sun-fill" : "bi-moon-stars-fill";
-  ["themeToggleDesktop", "themeToggleMobile"].forEach((id) => {
-    const btn = document.getElementById(id);
-    if (btn) btn.innerHTML = `<i class="bi ${iconClass}"></i>`;
-  });
+export function applyTheme(theme) {
+  const safeTheme = theme === "dark" ? "dark" : "light";
+  document.documentElement.setAttribute("data-theme", safeTheme);
+  document.body.removeAttribute("data-theme"); // Clear any stray attribute on <body>
+  localStorage.setItem("nutricloud-theme", safeTheme);
+
+  const iconClass = safeTheme === "dark" ? "bi-sun-fill" : "bi-moon-stars-fill";
+
+  // Keep Splash, Desktop, and Mobile icons synced (even if multiple buttons exist)
+  document
+    .querySelectorAll("#themeToggleDesktop, #themeToggleMobile, #introThemeBtn")
+    .forEach((btn) => {
+      btn.innerHTML = `<i class="bi ${iconClass}"></i>`;
+    });
 
   document.querySelectorAll(".theme-seg-btn[data-theme-choice]").forEach((btn) => {
-    btn.classList.toggle("active", btn.dataset.themeChoice === theme);
+    btn.classList.toggle("active", btn.dataset.themeChoice === safeTheme);
   });
 }
 
+export function toggleTheme() {
+  const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+  applyTheme(isDark ? "light" : "dark");
+}
+
+
+
+
 function initTheme() {
-  const saved = localStorage.getItem("nutricloud-theme");
+ const saved = localStorage.getItem("nutricloud-theme");
   const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
   applyTheme(saved || (prefersDark ? "dark" : "light"));
 
-  ["themeToggleDesktop", "themeToggleMobile"].forEach((id) => {
-    document.getElementById(id)?.addEventListener("click", () => {
-      const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
-      applyTheme(next);
-    });
+  // Prevent duplicate listeners from double-flipping the theme on one click
+  if (themeInitialized) return;
+  themeInitialized = true;
+
+  document.addEventListener("click", (e) => {
+    if (e.target.closest("#themeToggleDesktop, #themeToggleMobile")) {
+      toggleTheme();
+      return;
+    }
+
+    const segBtn = e.target.closest(".theme-seg-btn[data-theme-choice]");
+    if (segBtn) {
+      applyTheme(segBtn.dataset.themeChoice);
+    }
   });
 }
+
 
 function syncDockIndicator(instant = false) {
   const dock = document.getElementById("mobileDock");
@@ -558,9 +690,21 @@ function switchTab(targetId) {
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
-function initTabs() {
+function initTabs(){
+
+    
   document.querySelectorAll("[data-tab-target]").forEach((btn) => {
-    btn.addEventListener("click", () => switchTab(btn.dataset.tabTarget));
+    btn.addEventListener("click", () =>{
+      const targetId = btn.dataset.tabTarget;
+      if (!targetId) return;
+
+      const currentId = document.querySelector(".tab-pane-animated.active")?.id;
+      switchTab(targetId);
+
+      if (currentId !== targetId) {
+        triggerTabSkeleton(targetId, 260); // Use 1500 temporarily while testing
+      }
+    });
   });
 
   const reposition = () => requestAnimationFrame(() => syncDockIndicator(true));
@@ -1298,6 +1442,8 @@ function initProfileStudio() {
    ============================================================================ */
 document.addEventListener("DOMContentLoaded", () => {
   initTheme();
+  failsafeTimer = window.setTimeout(() => hidePageSkeleton(), SKEL_FAILSAFE_MS);
+  initIntroScreens({ onThemeToggle: toggleTheme });
   initTabs();
   initAuthConsentModal();
   initDashboardControls();

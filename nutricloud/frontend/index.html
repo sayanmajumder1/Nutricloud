@@ -19,15 +19,879 @@
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
 
   <!-- NutriCloud Production Bento Design System -->
+  <script>
+    (() => {
+      const saved = localStorage.getItem("nutricloud-theme");
+      const dark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+      document.documentElement.setAttribute("data-theme", saved || (dark ? "dark" : "light"));
+    })();
+  </script>
   <link rel="stylesheet" href="css/app.css" />
+  
+
 </head>
 
-<body>
+<body class="app-loading">
+
+ <!-- =====================================================================
+       SECTION 1.1: FULL-PAGE BENTO SKELETON LOADER
+       ===================================================================== -->
+  
+  <div id="appSkeletonLoader" class="page-skeleton-overlay" role="status" aria-live="polite" aria-label="Loading NutriCloud">
+
+  
+    <aside class="desktop-sidebar d-none d-lg-flex skel-layer" aria-hidden="true">
+      <div class="d-flex align-items-center gap-2 mb-4 px-2">
+        <div class="skel skel-brand"></div>
+        <div class="flex-grow-1">
+          <div class="skel skel-line mb-2" style="width: 72%; height: 16px;"></div>
+          <div class="skel skel-line" style="width: 52%; height: 10px;"></div>
+        </div>
+      </div>
+
+      <div class="d-flex flex-column gap-2 flex-grow-1">
+        <div class="skel-nav-item">
+          <div class="skel skel-circle" style="width: 30px; height: 30px;"></div>
+          <div class="skel skel-line" style="width: 58%; height: 13px;"></div>
+        </div>
+        <div class="skel-nav-item">
+          <div class="skel skel-circle" style="width: 30px; height: 30px;"></div>
+          <div class="skel skel-line" style="width: 68%; height: 13px;"></div>
+        </div>
+        <div class="skel-nav-item">
+          <div class="skel skel-circle" style="width: 30px; height: 30px;"></div>
+          <div class="skel skel-line" style="width: 66%; height: 13px;"></div>
+        </div>
+        <div class="skel-nav-item">
+          <div class="skel skel-circle" style="width: 30px; height: 30px;"></div>
+          <div class="skel skel-line" style="width: 60%; height: 13px;"></div>
+        </div>
+      </div>
+
+      <div class="mt-auto pt-3">
+        <div class="d-flex align-items-center justify-content-between px-2 mb-2">
+          <div class="skel skel-line" style="width: 48px; height: 12px;"></div>
+          <div class="skel skel-circle" style="width: 34px; height: 34px;"></div>
+        </div>
+        <div class="skel-profile-pill">
+          <div class="skel skel-circle" style="width: 38px; height: 38px;"></div>
+          <div class="flex-grow-1">
+            <div class="skel skel-line mb-2" style="width: 56%; height: 12px;"></div>
+            <div class="skel skel-line" style="width: 82%; height: 10px;"></div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Mobile & Tablet Sticky Top Bar Skeleton  -->
+    <div class="mobile-topbar d-lg-none px-3 py-2 skel-layer" aria-hidden="true">
+      <div class="d-flex align-items-center justify-content-between">
+        <div class="d-flex align-items-center gap-2">
+          <div class="skel" style="width: 34px; height: 34px; border-radius: 11px;"></div>
+          <div>
+            <div class="skel skel-line mb-1" style="width: 88px; height: 14px;"></div>
+            <div class="skel skel-line" style="width: 56px; height: 10px;"></div>
+          </div>
+        </div>
+        <div class="d-flex align-items-center gap-2">
+          <div class="skel skel-circle" style="width: 38px; height: 38px;"></div>
+          <div class="skel skel-circle" style="width: 38px; height: 38px;"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Workspace Skeleton -->
+    <div class="main-workspace py-3 py-lg-4 skel-workspace" aria-hidden="true">
+      <div class="container-xl px-3 px-md-4" style="max-width: 1080px;">
+
+        <!-- Desktop Header -->
+        <div class="d-none d-lg-flex align-items-center justify-content-between mb-4">
+          <div>
+            <div class="skel skel-line mb-2" style="width: 215px; height: 24px;"></div>
+            <div class="skel skel-line" style="width: 280px; height: 13px;"></div>
+          </div>
+          <div class="d-flex align-items-center gap-2">
+            <div class="skel skel-pill" style="width: 108px; height: 34px;"></div>
+            <div class="skel skel-pill" style="width: 116px; height: 34px;"></div>
+          </div>
+        </div>
+
+      <div class="skel-tab-pane" data-skel-tab="tab-dashboard">
+        
+          <div class="row g-3 g-md-4">
+
+            
+              <div class="col-12 col-lg-8">
+
+           
+            <div class="bento-card mb-3 mb-md-4">
+              <div class="d-flex align-items-center justify-content-between mb-2">
+                <div class="d-flex align-items-center gap-2">
+                  <div class="skel skel-circle" style="width: 26px; height: 26px;"></div>
+                  <div class="skel skel-line" style="width: 118px; height: 14px;"></div>
+                </div>
+                <div class="skel skel-pill" style="width: 110px; height: 32px;"></div>
+              </div>
+
+              <div class="d-flex flex-wrap align-items-end gap-4 mt-2">
+                <div>
+                  <div class="skel skel-line mb-2" style="width: 64px; height: 30px;"></div>
+                  <div class="skel skel-line" style="width: 78px; height: 11px;"></div>
+                </div>
+                <div>
+                  <div class="skel skel-line mb-2" style="width: 74px; height: 30px;"></div>
+                  <div class="skel skel-line" style="width: 84px; height: 11px;"></div>
+                </div>
+                <div class="ms-auto d-none d-sm-block">
+                  <div class="skel skel-pill" style="width: 96px; height: 30px;"></div>
+                </div>
+              </div>
+
+            
+              <div class="skel-pill-chart">
+                <div class="skel-bar-col"><div class="skel skel-bar" style="height: 46%;"></div><div class="skel skel-day"></div></div>
+                <div class="skel-bar-col"><div class="skel skel-bar" style="height: 68%;"></div><div class="skel skel-day"></div></div>
+                <div class="skel-bar-col"><div class="skel skel-bar" style="height: 54%;"></div><div class="skel skel-day"></div></div>
+                <div class="skel-bar-col"><div class="skel skel-bar" style="height: 82%;"></div><div class="skel skel-day"></div></div>
+                <div class="skel-bar-col"><div class="skel skel-bar" style="height: 62%;"></div><div class="skel skel-day"></div></div>
+                <div class="skel-bar-col"><div class="skel skel-bar" style="height: 94%;"></div><div class="skel skel-day"></div></div>
+                <div class="skel-bar-col"><div class="skel skel-bar" style="height: 70%;"></div><div class="skel skel-day"></div></div>
+                <div class="skel-bar-col"><div class="skel skel-bar" style="height: 58%;"></div><div class="skel skel-day"></div></div>
+                <div class="skel-bar-col"><div class="skel skel-bar" style="height: 78%;"></div><div class="skel skel-day"></div></div>
+              </div>
+            </div>
+
+           
+            <div class="row g-3 g-md-4">
+
+              <!-- Card 1.2: Calories Ring -->
+              <div class="col-6">
+                <div class="bento-card h-100">
+                  <div class="d-flex align-items-center gap-2 mb-3">
+                    <div class="skel skel-circle" style="width: 26px; height: 26px;"></div>
+                    <div class="skel skel-line" style="width: 64px; height: 13px;"></div>
+                  </div>
+                  <div class="d-flex align-items-end justify-content-between gap-2">
+                    <div>
+                      <div class="skel skel-line mb-2" style="width: 52px; height: 28px;"></div>
+                      <div class="skel skel-line" style="width: 72px; height: 11px;"></div>
+                    </div>
+                    <div class="skel skel-donut"></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Card 1.3: Water Ring -->
+              <div class="col-6">
+                <div class="bento-card h-100">
+                  <div class="d-flex align-items-center gap-2 mb-3">
+                    <div class="skel skel-circle" style="width: 26px; height: 26px;"></div>
+                    <div class="skel skel-line" style="width: 52px; height: 13px;"></div>
+                  </div>
+                  <div class="d-flex align-items-end justify-content-between gap-2 mb-3">
+                    <div>
+                      <div class="skel skel-line mb-2" style="width: 52px; height: 28px;"></div>
+                      <div class="skel skel-line" style="width: 68px; height: 11px;"></div>
+                    </div>
+                    <div class="skel skel-donut"></div>
+                  </div>
+                  <div class="d-flex align-items-center gap-2">
+                    <div class="skel skel-pill flex-grow-1" style="height: 34px;"></div>
+                    <div class="skel skel-pill" style="width: 36px; height: 34px;"></div>
+                  </div>
+                </div>
+              </div>
+
+              
+              <div class="col-6">
+                <div class="bento-card h-100">
+                  <div class="d-flex align-items-center gap-2 mb-3">
+                    <div class="skel skel-circle" style="width: 26px; height: 26px;"></div>
+                    <div class="skel skel-line" style="width: 58px; height: 13px;"></div>
+                  </div>
+                  <div class="d-flex align-items-end justify-content-between gap-2">
+                    <div>
+                      <div class="skel skel-line mb-2" style="width: 48px; height: 28px;"></div>
+                      <div class="skel skel-line" style="width: 78px; height: 11px;"></div>
+                    </div>
+                    <div class="skel-mini-bars">
+                      <span class="skel" style="height: 18px;"></span>
+                      <span class="skel" style="height: 28px;"></span>
+                      <span class="skel" style="height: 38px;"></span>
+                      <span class="skel" style="height: 32px;"></span>
+                      <span class="skel" style="height: 22px;"></span>
+                      <span class="skel" style="height: 14px;"></span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+             
+              <div class="col-6">
+                <div class="bento-card h-100">
+                  <div class="d-flex align-items-center justify-content-between gap-1 mb-3">
+                    <div class="d-flex align-items-center gap-2">
+                      <div class="skel skel-circle" style="width: 26px; height: 26px;"></div>
+                      <div class="skel skel-line" style="width: 54px; height: 13px;"></div>
+                    </div>
+                    <div class="skel skel-pill" style="width: 48px; height: 20px;"></div>
+                  </div>
+                  <div class="d-flex align-items-end justify-content-between gap-2">
+                    <div>
+                      <div class="skel skel-line mb-2" style="width: 48px; height: 28px;"></div>
+                      <div class="skel skel-line" style="width: 64px; height: 11px;"></div>
+                    </div>
+                    <div class="skel skel-spline"></div>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          
+          <div class="col-12 col-lg-4">
+            <div class="bento-card h-100 d-flex flex-column">
+              <div class="d-flex align-items-center justify-content-between mb-3">
+                <div>
+                  <div class="skel skel-line mb-2" style="width: 112px; height: 16px;"></div>
+                  <div class="skel skel-line" style="width: 84px; height: 11px;"></div>
+                </div>
+                <div class="skel skel-pill" style="width: 62px; height: 30px;"></div>
+              </div>
+
+              <div class="d-flex flex-column gap-2 flex-grow-1">
+                <div class="skel-meal-row">
+                  <div class="skel skel-circle" style="width: 36px; height: 36px;"></div>
+                  <div class="flex-grow-1">
+                    <div class="skel skel-line mb-2" style="width: 68%; height: 12px;"></div>
+                    <div class="skel skel-line" style="width: 46%; height: 10px;"></div>
+                  </div>
+                  <div class="skel skel-pill" style="width: 54px; height: 22px;"></div>
+                </div>
+                <div class="skel-meal-row">
+                  <div class="skel skel-circle" style="width: 36px; height: 36px;"></div>
+                  <div class="flex-grow-1">
+                    <div class="skel skel-line mb-2" style="width: 76%; height: 12px;"></div>
+                    <div class="skel skel-line" style="width: 50%; height: 10px;"></div>
+                  </div>
+                  <div class="skel skel-pill" style="width: 54px; height: 22px;"></div>
+                </div>
+                <div class="skel-meal-row">
+                  <div class="skel skel-circle" style="width: 36px; height: 36px;"></div>
+                  <div class="flex-grow-1">
+                    <div class="skel skel-line mb-2" style="width: 60%; height: 12px;"></div>
+                    <div class="skel skel-line" style="width: 42%; height: 10px;"></div>
+                  </div>
+                  <div class="skel skel-pill" style="width: 54px; height: 22px;"></div>
+                </div>
+                <div class="skel-meal-row d-none d-lg-flex">
+                  <div class="skel skel-circle" style="width: 36px; height: 36px;"></div>
+                  <div class="flex-grow-1">
+                    <div class="skel skel-line mb-2" style="width: 64%; height: 12px;"></div>
+                    <div class="skel skel-line" style="width: 44%; height: 10px;"></div>
+                  </div>
+                  <div class="skel skel-pill" style="width: 54px; height: 22px;"></div>
+                </div>
+              </div>
+
+         
+              <div class="mt-3 pt-3" style="border-top: 1px solid var(--border-subtle);">
+                <div class="skel skel-line mb-2" style="width: 104px; height: 12px;"></div>
+                <div class="row g-2">
+                  <div class="col-6">
+                    <div class="skel skel-pill w-100" style="height: 36px;"></div>
+                  </div>
+                  <div class="col-6">
+                    <div class="skel skel-pill w-100" style="height: 36px;"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>  
+     
+
+
+
+
+            <!-- ===============================================================
+             TAB 2 SKELETON: FOOD LABEL & ALLERGEN SCANNER (col-lg-6 + col-lg-6)
+             =============================================================== -->
+        <div class="skel-tab-pane d-none" data-skel-tab="tab-label">
+          <div class="row g-3 g-md-4">
+
+            <!-- Left Panel: Header, 6 Watchlist Chips, Upload Zone & Scan Button -->
+            <div class="col-12 col-lg-6">
+              <div class="bento-card h-100">
+                <div class="d-flex align-items-center justify-content-between mb-3">
+                  <div class="d-flex align-items-center gap-2">
+                    <div class="skel skel-circle" style="width: 26px; height: 26px;"></div>
+                    <div class="skel skel-line" style="width: 138px; height: 14px;"></div>
+                  </div>
+                  <div class="skel skel-pill" style="width: 112px; height: 22px;"></div>
+                </div>
+
+                <!-- Active Watchlist & Allergens (6 Chips) -->
+                <div class="mb-3">
+                  <div class="skel skel-line mb-2" style="width: 168px; height: 12px;"></div>
+                  <div class="d-flex flex-wrap gap-2">
+                    <div class="skel skel-pill" style="width: 74px; height: 30px;"></div>
+                    <div class="skel skel-pill" style="width: 102px; height: 30px;"></div>
+                    <div class="skel skel-pill" style="width: 74px; height: 30px;"></div>
+                    <div class="skel skel-pill" style="width: 66px; height: 30px;"></div>
+                    <div class="skel skel-pill" style="width: 60px; height: 30px;"></div>
+                    <div class="skel skel-pill" style="width: 52px; height: 30px;"></div>
+                  </div>
+                </div>
+
+                <!-- Exact .upload-zone Mirror -->
+                <div class="upload-zone skel-upload-zone mb-3">
+                  <div class="skel skel-circle mx-auto mb-2" style="width: 42px; height: 42px;"></div>
+                  <div class="skel skel-line mx-auto mb-2" style="width: 215px; max-width: 82%; height: 15px;"></div>
+                  <div class="skel skel-line mx-auto" style="width: 196px; max-width: 74%; height: 12px;"></div>
+                </div>
+
+                <!-- Scan Ingredients Action Button -->
+                <div class="d-flex flex-wrap gap-2">
+                  <div class="skel skel-pill flex-grow-1" style="height: 46px;"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Panel: Ingredient Verdict Empty State -->
+            <div class="col-12 col-lg-6">
+              <div class="bento-card h-100 d-flex flex-column">
+                <div class="skel skel-line mb-3" style="width: 136px; height: 18px;"></div>
+
+                <div class="text-center my-auto py-5">
+                  <div class="skel skel-circle mx-auto mb-3" style="width: 44px; height: 44px;"></div>
+                  <div class="skel skel-line mx-auto mb-2" style="width: 280px; max-width: 88%; height: 12px;"></div>
+                  <div class="skel skel-line mx-auto" style="width: 210px; max-width: 70%; height: 12px;"></div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- ===============================================================
+             TAB 3 SKELETON: PLATE MACRO ANALYZER (col-lg-6 + col-lg-6)
+             =============================================================== -->
+        <div class="skel-tab-pane d-none" data-skel-tab="tab-plate">
+          <div class="row g-3 g-md-4">
+
+            <!-- Left Panel: Header, Upload Zone & Estimate Button -->
+            <div class="col-12 col-lg-6">
+              <div class="bento-card h-100">
+                <div class="d-flex align-items-center justify-content-between mb-3">
+                  <div class="d-flex align-items-center gap-2">
+                    <div class="skel skel-circle" style="width: 26px; height: 26px;"></div>
+                    <div class="skel skel-line" style="width: 148px; height: 14px;"></div>
+                  </div>
+                  <div class="skel skel-pill" style="width: 96px; height: 22px;"></div>
+                </div>
+
+                <!-- Exact .upload-zone Mirror -->
+                <div class="upload-zone skel-upload-zone mb-3">
+                  <div class="skel skel-circle mx-auto mb-2" style="width: 42px; height: 42px;"></div>
+                  <div class="skel skel-line mx-auto mb-2" style="width: 200px; max-width: 80%; height: 15px;"></div>
+                  <div class="skel skel-line mx-auto" style="width: 248px; max-width: 88%; height: 12px;"></div>
+                </div>
+
+                <!-- Estimate Macros Action Button -->
+                <div class="d-flex flex-wrap gap-2">
+                  <div class="skel skel-pill flex-grow-1" style="height: 46px;"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Panel: Estimated Nutrition & Swaps Empty State -->
+            <div class="col-12 col-lg-6">
+              <div class="bento-card h-100 d-flex flex-column">
+                <div class="skel skel-line mb-3" style="width: 194px; height: 18px;"></div>
+
+                <div class="text-center my-auto py-5">
+                  <div class="skel skel-circle mx-auto mb-3" style="width: 44px; height: 44px;"></div>
+                  <div class="skel skel-line mx-auto mb-2" style="width: 270px; max-width: 86%; height: 12px;"></div>
+                  <div class="skel skel-line mx-auto" style="width: 205px; max-width: 68%; height: 12px;"></div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- ===============================================================
+             TAB 4 SKELETON: VOICE MEAL LOGGER (col-lg-5 + col-lg-7)
+             =============================================================== -->
+        <div class="skel-tab-pane d-none" data-skel-tab="tab-voice">
+          <div class="row g-3 g-md-4">
+
+            <!-- Left Panel: 15s Cap Badge, 148px Mic Ring + Center Button, Timer & Wave -->
+            <div class="col-12 col-lg-5">
+              <div class="bento-card h-100 text-center d-flex flex-column justify-content-center py-4">
+                <div class="mb-3">
+                  <div class="skel skel-pill mx-auto" style="width: 196px; height: 28px;"></div>
+                </div>
+
+                <!-- Exact .mic-stage Mirror (148x148 ring + inner mic circle) -->
+                <div class="mic-stage skel-mic-stage my-3">
+                  <div class="skel skel-mic-ring"></div>
+                  <div class="skel skel-mic-core"></div>
+                </div>
+
+                <!-- 00:15 Timer & Two-Line Status Prompt -->
+                <div class="skel skel-line mx-auto mb-2" style="width: 72px; height: 26px;"></div>
+                <div class="skel skel-line mx-auto mb-2" style="width: 235px; max-width: 86%; height: 12px;"></div>
+                <div class="skel skel-line mx-auto mb-3" style="width: 182px; max-width: 70%; height: 12px;"></div>
+
+                <!-- Exact .voice-wave 7-Bar Equalizer Mirror -->
+                <div class="voice-wave skel-voice-wave mb-2">
+                  <span class="skel" style="height: 12px;"></span>
+                  <span class="skel" style="height: 22px;"></span>
+                  <span class="skel" style="height: 30px;"></span>
+                  <span class="skel" style="height: 18px;"></span>
+                  <span class="skel" style="height: 28px;"></span>
+                  <span class="skel" style="height: 20px;"></span>
+                  <span class="skel" style="height: 12px;"></span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Panel: Parsed Meal Breakdown Empty State -->
+            <div class="col-12 col-lg-7">
+              <div class="bento-card h-100 d-flex flex-column">
+                <div class="skel skel-line mb-3" style="width: 174px; height: 18px;"></div>
+
+                <div class="text-center my-auto py-5">
+                  <div class="skel skel-circle mx-auto mb-3" style="width: 44px; height: 44px;"></div>
+                  <div class="skel skel-line mx-auto mb-2" style="width: 292px; max-width: 88%; height: 12px;"></div>
+                  <div class="skel skel-line mx-auto" style="width: 220px; max-width: 72%; height: 12px;"></div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+
+      </div>
+    </div>
+   <!-- Mobile Bottom Dock Skeleton (< lg) -->
+    <div class="mobile-dock d-flex d-lg-none skel-layer" aria-hidden="true">
+      <div class="skel-dock-item"><div class="skel skel-circle" style="width: 22px; height: 22px;"></div><div class="skel skel-line" style="width: 32px; height: 9px;"></div></div>
+      <div class="skel-dock-item"><div class="skel skel-circle" style="width: 22px; height: 22px;"></div><div class="skel skel-line" style="width: 32px; height: 9px;"></div></div>
+      <div class="skel-dock-item"><div class="skel skel-circle" style="width: 22px; height: 22px;"></div><div class="skel skel-line" style="width: 32px; height: 9px;"></div></div>
+      <div class="skel-dock-item"><div class="skel skel-circle" style="width: 22px; height: 22px;"></div><div class="skel skel-line" style="width: 32px; height: 9px;"></div></div>
+    </div>
+
+  </div>
+
+
+
+
+
+
 
   <!-- =====================================================================
        SECTION 2: GLOBAL FLOATING TOAST NOTIFICATION STACK
        ===================================================================== -->
   <div id="toastStack" class="toast-stack" aria-live="polite" aria-atomic="true"></div>
+
+
+<!-- =====================================================================
+       SECTION 2B: 3-SCREEN GOOGLE DOODLE SPLASH OVERLAY
+       ===================================================================== -->
+  <div id="nutriIntroOverlay" class="intro-overlay d-none" role="dialog" aria-modal="true" aria-labelledby="introHeading0">
+    <!-- Soft Multi-Tone Ambient Glows -->
+    <div class="intro-ambient intro-ambient-1" aria-hidden="true"></div>
+    <div class="intro-ambient intro-ambient-2" aria-hidden="true"></div>
+
+    <div class="intro-shell">
+      <!-- Top Bar: Brand + Theme Toggle + Skip -->
+     <!-- Top Controls: Dark Mode Toggle & Skip Button Only -->
+      <header class="intro-header">
+        <div class="intro-top-actions">
+          <button id="introThemeBtn" type="button" class="icon-pill-btn intro-theme-btn" aria-label="Toggle Light or Dark mode" title="Toggle Light/Dark Mode">
+            <i class="bi bi-moon-stars-fill"></i>
+          </button>
+          <button id="introSkipBtn" type="button" class="intro-skip-btn" aria-label="Skip introduction">
+            <span>Skip</span>
+            <i class="bi bi-chevron-double-right"></i>
+          </button>
+        </div>
+      </header>
+
+      <!-- Sliding 3-Screen Viewport -->
+      <div id="introViewport" class="intro-viewport">
+        <div id="introTrack" class="intro-track">
+
+          <!-- ===============================================================
+               SPLASH SCREEN 1: HYDRATION & VITALITY DOODLE CHARACTERS
+               =============================================================== -->
+          <section class="intro-slide is-active" data-slide="0" aria-labelledby="introHeading0">
+            <div class="intro-slide-grid">
+              <div class="intro-stage" aria-hidden="true">
+                <svg class="splash-vector doodle-svg" viewBox="0 0 400 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <defs>
+                    <linearGradient id="gd1-leaf" x1="100" y1="80" x2="215" y2="230" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#b6f542" />
+                      <stop offset="55%" stop-color="#34a853" />
+                      <stop offset="100%" stop-color="#12a146" />
+                    </linearGradient>
+                    <linearGradient id="gd1-water" x1="228" y1="100" x2="310" y2="232" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#60c5ff" />
+                      <stop offset="100%" stop-color="#4285f4" />
+                    </linearGradient>
+                    <linearGradient id="gd1-ribbon" x1="45" y1="190" x2="355" y2="95" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#ea4335" />
+                      <stop offset="35%" stop-color="#fbbc04" />
+                      <stop offset="70%" stop-color="#34a853" />
+                      <stop offset="100%" stop-color="#4285f4" />
+                    </linearGradient>
+                  </defs>
+
+                  <!-- Playful Pastel Blob & Hand-Drawn Dotted Orbit -->
+                  <path d="M58 168C44 106 94 42 184 36C276 30 350 82 346 156C342 230 278 264 192 266C106 268 72 224 58 168Z" fill="#34a853" fill-opacity="0.1" />
+                  <path class="doodle-orbit" d="M44 198C88 122 152 246 218 148C268 74 316 88 358 112" stroke="url(#gd1-ribbon)" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="8 9" stroke-opacity="0.65" />
+
+                  <!-- Ground Contact Shadows -->
+                  <ellipse class="doodle-shadow" cx="152" cy="246" rx="54" ry="9" fill="var(--text-primary)" fill-opacity="0.1" />
+                  <ellipse class="doodle-shadow doodle-shadow-delay" cx="272" cy="244" rx="40" ry="8" fill="var(--text-primary)" fill-opacity="0.1" />
+
+                  <!-- Character 1: Cheerful Nutri-Avocado / Apple Health Buddy -->
+                  <g class="doodle-bob-a">
+                    <!-- Sprout Leaf Hat -->
+                    <path d="M150 96C150 78 164 66 180 68C178 84 166 96 150 96Z" fill="#b6f542" stroke="#12a146" stroke-width="2.5" stroke-linejoin="round" />
+                    <path d="M150 96C146 82 134 74 122 78C126 90 138 98 150 96Z" fill="#34a853" stroke="#12a146" stroke-width="2.5" stroke-linejoin="round" />
+
+                    <!-- Joyful Waving Arms -->
+                    <path d="M98 166C80 156 76 138 86 128" stroke="#12a146" stroke-width="6" stroke-linecap="round" />
+                    <path d="M204 164C220 154 224 142 218 130" stroke="#12a146" stroke-width="6" stroke-linecap="round" />
+
+                    <!-- Cute Feet -->
+                    <path d="M134 226V240M134 240H122" stroke="#12a146" stroke-width="6" stroke-linecap="round" />
+                    <path d="M170 226V240M170 240H182" stroke="#12a146" stroke-width="6" stroke-linecap="round" />
+
+                    <!-- Rounded Body -->
+                    <path d="M152 94C186 94 212 126 212 168C212 208 186 232 152 232C118 232 92 208 92 168C92 126 118 94 152 94Z" fill="url(#gd1-leaf)" stroke="#0e6e31" stroke-width="3" />
+                    <!-- Inner Light Belly -->
+                    <ellipse cx="152" cy="176" rx="40" ry="38" fill="#ffffff" fill-opacity="0.22" />
+
+                    <!-- Expressive Blinking Eyes, Cheeks & Smile -->
+                    <g class="doodle-blink">
+                      <circle cx="134" cy="154" r="5.5" fill="#091c0e" />
+                      <circle cx="170" cy="154" r="5.5" fill="#091c0e" />
+                      <circle cx="132.2" cy="152" r="2" fill="#ffffff" />
+                      <circle cx="168.2" cy="152" r="2" fill="#ffffff" />
+                    </g>
+                    <ellipse cx="122" cy="164" rx="6.5" ry="4" fill="#ea4335" fill-opacity="0.45" />
+                    <ellipse cx="182" cy="164" rx="6.5" ry="4" fill="#ea4335" fill-opacity="0.45" />
+                    <path d="M141 165C145 174 159 174 163 165" stroke="#091c0e" stroke-width="3.5" stroke-linecap="round" />
+                  </g>
+
+                  <!-- Character 2: Bouncing Water Droplet Buddy -->
+                  <g class="doodle-bob-b">
+                    <!-- Tiny Arms & Feet -->
+                    <path d="M236 184C224 180 220 170 224 162" stroke="#1a73e8" stroke-width="5" stroke-linecap="round" />
+                    <path d="M308 184C320 176 326 164 320 154" stroke="#1a73e8" stroke-width="5" stroke-linecap="round" />
+                    <path d="M258 228V239M286 228V239" stroke="#1a73e8" stroke-width="5.5" stroke-linecap="round" />
+
+                    <!-- Droplet Body -->
+                    <path d="M272 110C272 110 232 156 232 186C232 212 250 230 272 230C294 230 312 212 312 186C312 156 272 110 272 110Z" fill="url(#gd1-water)" stroke="#174ea6" stroke-width="3" stroke-linejoin="round" />
+                    <!-- Glossy Highlight -->
+                    <path d="M250 184C250 172 256 160 264 150" stroke="#ffffff" stroke-width="4" stroke-linecap="round" stroke-opacity="0.55" />
+
+                    <!-- Happy Face -->
+                    <g class="doodle-blink doodle-blink-delay">
+                      <circle cx="259" cy="184" r="4.8" fill="#091c0e" />
+                      <circle cx="285" cy="184" r="4.8" fill="#091c0e" />
+                      <circle cx="257.5" cy="182.2" r="1.7" fill="#ffffff" />
+                      <circle cx="283.5" cy="182.2" r="1.7" fill="#ffffff" />
+                    </g>
+                    <ellipse cx="249" cy="193" rx="5.5" ry="3.2" fill="#ffffff" fill-opacity="0.4" />
+                    <ellipse cx="295" cy="193" rx="5.5" ry="3.2" fill="#ffffff" fill-opacity="0.4" />
+                    <path d="M264 195C268 202 276 202 280 195" stroke="#091c0e" stroke-width="3.2" stroke-linecap="round" />
+                  </g>
+
+                  <!-- Floating Heart Badge & Google Doodle 4-Point Stars -->
+                  <g class="doodle-float-star">
+                    <path d="M222 72C222 65 229 61 234 66C239 61 246 65 246 72C246 80 234 88 234 88C234 88 222 80 222 72Z" fill="#ea4335" />
+                  </g>
+                  <path class="doodle-twinkle" d="M72 86L76 96L86 100L76 104L72 114L68 104L58 100L68 96L72 86Z" fill="#fbbc04" />
+                  <path class="doodle-twinkle doodle-twinkle-2" d="M332 72L335 80L343 83L335 86L332 94L329 86L321 83L329 80L332 72Z" fill="#4285f4" />
+                  <circle cx="348" cy="166" r="5" fill="#fbbc04" />
+                  <circle cx="62" cy="176" r="4.5" fill="#4285f4" />
+                  <circle cx="206" cy="54" r="4" fill="#34a853" />
+                </svg>
+              </div>
+
+              <div class="intro-copy">
+              
+                <h2 id="introHeading0" class="intro-title">
+                  Track Calories, Hydration &amp; <span class="intro-title-accent">Live BMI</span>
+                </h2>
+                <p class="intro-desc">
+                  Stay energized with daily calorie rings, one-tap water logging, protein balance, and live BMI trends—synced seamlessly to your private Cloud Firestore.
+                </p>
+              </div>
+            </div>
+          </section>
+
+          <!-- ===============================================================
+               SPLASH SCREEN 2: AI VISION SCANNER & HAPPY MEAL BOWL DOODLE
+               =============================================================== -->
+          <section class="intro-slide" data-slide="1" aria-labelledby="introHeading1">
+            <div class="intro-slide-grid">
+              <div class="intro-stage" aria-hidden="true">
+                <svg class="splash-vector doodle-svg" viewBox="0 0 400 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <defs>
+                    <linearGradient id="gd2-bowl" x1="100" y1="150" x2="295" y2="250" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#4285f4" />
+                      <stop offset="100%" stop-color="#1a73e8" />
+                    </linearGradient>
+                    <linearGradient id="gd2-beam" x1="88" y1="0" x2="312" y2="0" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#b6f542" stop-opacity="0" />
+                      <stop offset="50%" stop-color="#b6f542" stop-opacity="0.95" />
+                      <stop offset="100%" stop-color="#34a853" stop-opacity="0" />
+                    </linearGradient>
+                  </defs>
+
+                  <!-- Soft Editorial Backdrop -->
+                  <circle cx="200" cy="154" r="112" fill="#fbbc04" fill-opacity="0.1" />
+
+                  <!-- Google 4-Color Viewfinder Brackets -->
+                  <g stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M74 84V60C74 52.3 80.3 46 88 46H112" stroke="#4285f4" />
+                    <path d="M288 46H312C319.7 46 326 52.3 326 60V84" stroke="#ea4335" />
+                    <path d="M74 220V244C74 251.7 80.3 258 88 258H112" stroke="#fbbc04" />
+                    <path d="M288 258H312C319.7 258 326 251.7 326 244V220" stroke="#34a853" />
+                  </g>
+
+                  <!-- Ground Shadow -->
+                  <ellipse class="doodle-shadow" cx="200" cy="248" rx="84" ry="10" fill="var(--text-primary)" fill-opacity="0.11" />
+
+                  <!-- Happy Food Buddies Peeking From Meal Bowl -->
+                  <g class="doodle-bob-a">
+                    <!-- Broccoli / Greens Buddy (Left) -->
+                    <circle cx="138" cy="144" r="24" fill="#34a853" stroke="#0e6e31" stroke-width="2.6" />
+                    <circle cx="154" cy="134" r="20" fill="#b6f542" stroke="#0e6e31" stroke-width="2.6" />
+                    <circle cx="126" cy="154" r="16" fill="#22c55e" stroke="#0e6e31" stroke-width="2.4" />
+                    <g class="doodle-blink">
+                      <circle cx="144" cy="140" r="3.2" fill="#091c0e" />
+                      <circle cx="157" cy="140" r="3.2" fill="#091c0e" />
+                    </g>
+                    <path d="M147 147C149.5 151 152.5 151 155 147" stroke="#091c0e" stroke-width="2.4" stroke-linecap="round" />
+
+                    <!-- Sunny Egg Buddy (Center) -->
+                    <path d="M168 156C166 126 184 108 206 112C228 116 240 136 234 162H168V156Z" fill="#ffffff" stroke="var(--border-strong)" stroke-width="2.6" />
+                    <circle cx="202" cy="140" r="18" fill="#fbbc04" stroke="#e37400" stroke-width="2.2" />
+                    <g class="doodle-blink doodle-blink-delay">
+                      <circle cx="196" cy="138" r="3" fill="#091c0e" />
+                      <circle cx="208" cy="138" r="3" fill="#091c0e" />
+                    </g>
+                    <path d="M198 145C200.5 148.5 203.5 148.5 206 145" stroke="#091c0e" stroke-width="2.2" stroke-linecap="round" />
+
+                    <!-- Cheerful Tomato Buddy (Right) -->
+                    <circle cx="256" cy="146" r="24" fill="#ea4335" stroke="#a50e0e" stroke-width="2.6" />
+                    <path d="M256 122L251 114M256 122L263 115M256 122L256 111" stroke="#34a853" stroke-width="3" stroke-linecap="round" />
+                    <g class="doodle-blink">
+                      <circle cx="249" cy="145" r="3" fill="#ffffff" />
+                      <circle cx="263" cy="145" r="3" fill="#ffffff" />
+                    </g>
+                    <path d="M252 152C254.5 156 257.5 156 260 152" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" />
+
+                    <!-- Friendly Ceramic Bowl -->
+                    <path d="M104 160H296C296 208 258 240 200 240C142 240 104 208 104 160Z" fill="url(#gd2-bowl)" stroke="#174ea6" stroke-width="3" stroke-linejoin="round" />
+                    <rect x="96" y="152" width="208" height="14" rx="7" fill="var(--bg-card)" stroke="#174ea6" stroke-width="2.8" />
+                    <!-- Subtle Smile on Bowl -->
+                    <circle cx="182" cy="196" r="3.6" fill="#ffffff" />
+                    <circle cx="218" cy="196" r="3.6" fill="#ffffff" />
+                    <path d="M190 205C195 213 205 213 210 205" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round" />
+                  </g>
+
+                  <!-- Sweeping AI Vision Scan Beam -->
+                  <g class="vec-laser-group">
+                    <rect x="92" y="152" width="216" height="4" rx="2" fill="url(#gd2-beam)" />
+                    <rect x="98" y="136" width="204" height="18" fill="url(#gd2-beam)" fill-opacity="0.16" />
+                  </g>
+
+                  <!-- Playful Floating Magnifying AI Lens -->
+                  <g class="doodle-lens-orbit">
+                    <line x1="296" y1="112" x2="320" y2="136" stroke="#174ea6" stroke-width="8" stroke-linecap="round" />
+                    <circle cx="274" cy="90" r="28" fill="#ffffff" fill-opacity="0.32" stroke="#4285f4" stroke-width="5.5" />
+                    <path d="M261 81C264 75 270 72 277 72" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round" />
+                    <!-- Gemini 4-Point Spark Inside Lens -->
+                    <path d="M274 79L276.6 87.4L285 90L276.6 92.6L274 101L271.4 92.6L263 90L271.4 87.4L274 79Z" fill="#fbbc04" />
+                  </g>
+
+                  <!-- Floating Allergen Safety Shield (Left) -->
+                  <g class="doodle-float-star">
+                    <path d="M98 100L116 106.5V119C116 130 108.5 139.2 98 142C87.5 139.2 80 130 80 119V106.5L98 100Z" fill="#34a853" stroke="#0e6e31" stroke-width="2.4" stroke-linejoin="round" />
+                    <path d="M91.5 120.5L96 125L105 115.5" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+                  </g>
+
+                  <!-- Doodle Sparkles -->
+                  <path class="doodle-twinkle" d="M168 62L171.5 70.5L180 74L171.5 77.5L168 86L164.5 77.5L156 74L164.5 70.5L168 62Z" fill="#ea4335" />
+                  <circle cx="332" cy="176" r="5" fill="#34a853" />
+                  <circle cx="66" cy="178" r="4.5" fill="#fbbc04" />
+                </svg>
+              </div>
+
+              <div class="intro-copy">
+               
+                <h2 id="introHeading1" class="intro-title">
+                  Snap Labels &amp; Plates. <span class="intro-title-accent accent-warm">Eat Smarter.</span>
+                </h2>
+                <p class="intro-desc">
+                  Catch hidden sugars, palm oil, and allergens in seconds with Cloud Vision OCR—or snap your meal plate for instant Gemini macros and healthier swaps.
+                </p>
+              </div>
+            </div>
+          </section>
+
+          <!-- ===============================================================
+               SPLASH SCREEN 3: SINGING CLOUD & FRIENDLY MIC DOODLE
+               =============================================================== -->
+          <section class="intro-slide" data-slide="2" aria-labelledby="introHeading2">
+            <div class="intro-slide-grid">
+              <div class="intro-stage" aria-hidden="true">
+                <svg class="splash-vector doodle-svg" viewBox="0 0 400 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <defs>
+                    <linearGradient id="gd3-mic" x1="168" y1="162" x2="232" y2="245" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#b6f542" />
+                      <stop offset="55%" stop-color="#34a853" />
+                      <stop offset="100%" stop-color="#12a146" />
+                    </linearGradient>
+                  </defs>
+
+                  <!-- Soft Blue-Green Ambient Halo -->
+                  <circle cx="200" cy="150" r="110" fill="#4285f4" fill-opacity="0.09" />
+
+                  <!-- Concentric Ripple Rings Around Mic -->
+                  <circle class="vec-sonar vec-sonar-1" cx="200" cy="204" r="42" stroke="#34a853" stroke-width="2.2" stroke-opacity="0.45" />
+                  <circle class="vec-sonar vec-sonar-2" cx="200" cy="204" r="62" stroke="#4285f4" stroke-width="1.8" stroke-opacity="0.32" />
+
+                  <!-- Character 1: Fluffy Smiling NutriCloud Buddy (Top) -->
+                  <g class="doodle-bob-a">
+                    <!-- Tiny Sprout on Cloud Head -->
+                    <path d="M200 54C200 40 212 32 224 34C222 46 212 54 200 54Z" fill="#b6f542" stroke="#12a146" stroke-width="2.2" />
+                    <!-- Cloud Body -->
+                    <path d="M128 136H272C292 136 306 122 306 105C306 89 294 76 278 74C272 52 250 38 225 40C208 41 194 50 186 63C179 59 170 57 161 59C144 62 132 76 132 93C115 96 102 108 102 122C102 130 113 136 128 136Z" fill="var(--bg-card)" stroke="#4285f4" stroke-width="3" stroke-linejoin="round" />
+
+                    <!-- Cloud Cute Face -->
+                    <g class="doodle-blink">
+                      <circle cx="182" cy="96" r="4.8" fill="var(--text-primary)" />
+                      <circle cx="222" cy="96" r="4.8" fill="var(--text-primary)" />
+                      <circle cx="180.5" cy="94.3" r="1.6" fill="var(--bg-card)" />
+                      <circle cx="220.5" cy="94.3" r="1.6" fill="var(--bg-card)" />
+                    </g>
+                    <ellipse cx="169" cy="105" rx="6" ry="3.5" fill="#ea4335" fill-opacity="0.4" />
+                    <ellipse cx="235" cy="105" rx="6" ry="3.5" fill="#ea4335" fill-opacity="0.4" />
+                    <path d="M192 106C197 114 207 114 212 106" stroke="var(--text-primary)" stroke-width="3" stroke-linecap="round" />
+                  </g>
+
+                  <!-- Floating Voice Notes Rising from Mic to Cloud -->
+                  <g class="doodle-note-1">
+                    <circle cx="132" cy="176" r="8" fill="#ea4335" />
+                    <path d="M140 176V154L154 150V170" stroke="#ea4335" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+                  </g>
+                  <g class="doodle-note-2">
+                    <circle cx="268" cy="174" r="7.5" fill="#fbbc04" />
+                    <path d="M275.5 174V152L288 156" stroke="#fbbc04" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+                  </g>
+
+                  <!-- Colorful Equalizer Side Bars -->
+                  <g class="vec-eq" stroke-linecap="round">
+                    <line class="eq-l1" x1="108" y1="196" x2="108" y2="214" stroke="#4285f4" stroke-width="5" />
+                    <line class="eq-l2" x1="122" y1="186" x2="122" y2="224" stroke="#34a853" stroke-width="5" />
+                    <line class="eq-r2" x1="278" y1="186" x2="278" y2="224" stroke="#fbbc04" stroke-width="5" />
+                    <line class="eq-r1" x1="292" y1="196" x2="292" y2="214" stroke="#ea4335" stroke-width="5" />
+                  </g>
+
+                  <!-- Ground Shadow -->
+                  <ellipse class="doodle-shadow" cx="200" cy="264" rx="48" ry="8" fill="var(--text-primary)" fill-opacity="0.11" />
+
+                  <!-- Character 2: Friendly Studio Mic Buddy (Bottom Center) -->
+                  <g class="doodle-bob-b">
+                    <!-- Mic Capsule Body -->
+                    <rect x="174" y="158" width="52" height="68" rx="26" fill="url(#gd3-mic)" stroke="#0e6e31" stroke-width="3" />
+                    <!-- Grille Accent Lines -->
+                    <path d="M188 172H212" stroke="#091c0e" stroke-width="2.5" stroke-linecap="round" stroke-opacity="0.35" />
+                    <!-- Expressive Face on Mic -->
+                    <g class="doodle-blink doodle-blink-delay">
+                      <circle cx="190" cy="190" r="3.8" fill="#091c0e" />
+                      <circle cx="210" cy="190" r="3.8" fill="#091c0e" />
+                    </g>
+                    <path d="M194 200C197 205 203 205 206 200" stroke="#091c0e" stroke-width="2.8" stroke-linecap="round" />
+
+                    <!-- Cradle & Stand -->
+                    <path d="M162 198C162 219 179 236 200 236C221 236 238 219 238 198" stroke="#174ea6" stroke-width="5" stroke-linecap="round" />
+                    <line x1="200" y1="236" x2="200" y2="256" stroke="#174ea6" stroke-width="5.5" stroke-linecap="round" />
+                    <line x1="178" y1="256" x2="222" y2="256" stroke="#174ea6" stroke-width="5.5" stroke-linecap="round" />
+                  </g>
+
+                  <!-- Floating Privacy Padlock Charm (Top Right) -->
+                  <g class="doodle-float-star">
+                    <circle cx="326" cy="90" r="24" fill="var(--bg-elevated)" stroke="var(--border-strong)" stroke-width="1.6" />
+                    <path d="M319 89V84.5C319 80.6 322.1 77.5 326 77.5C329.9 77.5 333 80.6 333 84.5V89" stroke="#fbbc04" stroke-width="2.8" stroke-linecap="round" />
+                    <rect x="315" y="88" width="22" height="16" rx="5" fill="#fbbc04" />
+                    <circle cx="326" cy="96" r="2.2" fill="#091c0e" />
+                  </g>
+
+                  <!-- Floating 1-Hour Session Clock Charm (Top Left) -->
+                  <g class="doodle-float-star doodle-float-delay">
+                    <circle cx="76" cy="112" r="23" fill="var(--bg-elevated)" stroke="var(--border-strong)" stroke-width="1.6" />
+                    <circle cx="76" cy="112" r="12" stroke="#4285f4" stroke-width="2.6" />
+                    <path d="M76 106V112L80.5 114.5" stroke="#4285f4" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+                  </g>
+
+                  <!-- Doodle Sparkles -->
+                  <path class="doodle-twinkle" d="M332 214L335 222L343 225L335 228L332 236L329 228L321 225L329 222L332 214Z" fill="#34a853" />
+                  <path class="doodle-twinkle doodle-twinkle-2" d="M72 222L75 229L82 232L75 235L72 242L69 235L62 232L69 229L72 222Z" fill="#ea4335" />
+                </svg>
+              </div>
+
+              <div class="intro-copy">
+                
+                <h2 id="introHeading2" class="intro-title">
+                  Speak Your Meal. <span class="intro-title-accent accent-cool">Stay Private.</span>
+                </h2>
+                <p class="intro-desc">
+                  Log meals hands-free in under 15 seconds with Speech-to-Text. Your data syncs only with explicit email consent and automatic 1-hour session logout.
+                </p>
+              </div>
+            </div>
+          </section>
+
+        </div>
+      </div>
+
+      <!-- Bottom Navigation Footer: Back · Morphing Dots · Next / Get Started -->
+      <footer class="intro-footer">
+        <button id="introBackBtn" type="button" class="intro-back-btn invisible" aria-label="Previous splash screen">
+          <i class="bi bi-arrow-left"></i>
+          <span class="d-none d-sm-inline">Back</span>
+        </button>
+
+        <div class="intro-dots" role="tablist" aria-label="Splash screens">
+          <button type="button" class="intro-dot active" data-dot="0" role="tab" aria-selected="true" aria-label="Splash 1 of 3"></button>
+          <button type="button" class="intro-dot" data-dot="1" role="tab" aria-selected="false" aria-label="Splash 2 of 3"></button>
+          <button type="button" class="intro-dot" data-dot="2" role="tab" aria-selected="false" aria-label="Splash 3 of 3"></button>
+        </div>
+
+        <button id="introNextBtn" type="button" class="btn-nutri intro-next-btn">
+          <span id="introNextLabel">Next</span>
+          <i id="introNextIcon" class="bi bi-arrow-right ms-1"></i>
+        </button>
+      </footer>
+    </div>
+  </div>
+
+
 
   <!-- =====================================================================
        SECTION 3: DESKTOP SIDEBAR NAVIGATION (Visible on >= 992px / lg+)
@@ -959,5 +1823,6 @@
        ===================================================================== -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script type="module" src="js/main.js"></script>
+
 </body>
 </html>

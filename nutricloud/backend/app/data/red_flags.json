@@ -1,0 +1,254 @@
+{
+  "version": "1.0.0",
+  "description": "NutriCloud food label watchlist synonyms and cautionary additive rules (USDA / FSSAI / INS / E-numbers)",
+  "allergens": {
+    "palm oil": {
+      "display_name": "Palm Oil",
+      "severity": "red",
+      "reason": "Matched '{match}' from your Palm Oil watchlist.",
+      "patterns": [
+        "\\bpalm\\s*oil\\b",
+        "\\bpalmolein\\b",
+        "\\bpalm\\s*olein\\b",
+        "\\bpalm\\s*kernel\\b",
+        "\\bpalm\\s*stearin\\b",
+        "\\bpalmitate\\b",
+        "\\brefined\\s+palm\\b",
+        "\\bvegetable\\s*oil\\s*\\([^)]*palm[^)]*\\)"
+      ]
+    },
+    "added sugar": {
+      "display_name": "Added Sugar",
+      "severity": "red",
+      "reason": "Matched '{match}' from your Hidden Sugar watchlist.",
+      "patterns": [
+        "\\b(?:added\\s+|refined\\s+|cane\\s+|brown\\s+|invert\\s+)?sugar\\b",
+        "\\bsucrose\\b",
+        "\\bhigh\\s*fructose\\s*corn\\s*syrup\\b",
+        "\\bhfcs\\b",
+        "\\bcorn\\s*syrup\\b",
+        "\\bmaltodextrin\\b",
+        "\\bdextrose\\b",
+        "\\bglucose\\s*syrup\\b",
+        "\\bliquid\\s*glucose\\b",
+        "\\bfructose\\s*syrup\\b",
+        "\\bcaramel\\s*syrup\\b",
+        "\\bgolden\\s*syrup\\b",
+        "\\bmaltose\\b"
+      ]
+    },
+    "peanuts": {
+      "display_name": "Peanuts",
+      "severity": "red",
+      "reason": "Matched '{match}' from your Peanuts watchlist.",
+      "patterns": [
+        "\\bpeanuts?\\b",
+        "\\bgroundnuts?\\b",
+        "\\barachis\\b",
+        "\\bmonkey\\s*nuts?\\b"
+      ]
+    },
+    "gluten": {
+      "display_name": "Gluten",
+      "severity": "red",
+      "reason": "Matched '{match}' from your Gluten watchlist.",
+      "patterns": [
+        "\\bgluten\\b",
+        "\\bwheat\\b",
+        "\\bmaida\\b",
+        "\\bbarley\\b",
+        "\\brye\\b",
+        "\\bsemolina\\b",
+        "\\bsuji\\b",
+        "\\brava\\b",
+        "\\bdurum\\b",
+        "\\bspelt\\b",
+        "\\btriticale\\b",
+        "\\bmalt\\s*extract\\b",
+        "\\bwhole\\s*wheat\\s*atta\\b"
+      ]
+    },
+    "dairy": {
+      "display_name": "Dairy",
+      "severity": "red",
+      "reason": "Matched '{match}' from your Dairy watchlist.",
+      "patterns": [
+        "\\bmilk\\b",
+        "\\bmilk\\s*solids\\b",
+        "\\bwhey\\b",
+        "\\bcasein(?:ate)?\\b",
+        "\\blactose\\b",
+        "\\bbutter(?:milk)?\\b",
+        "\\bghee\\b",
+        "\\bcheese\\b",
+        "\\bcream\\b",
+        "\\bpaneer\\b",
+        "\\bcurd\\b"
+      ]
+    },
+    "soy": {
+      "display_name": "Soy",
+      "severity": "red",
+      "reason": "Matched '{match}' from your Soy watchlist.",
+      "patterns": [
+        "\\bsoy\\b",
+        "\\bsoya\\b",
+        "\\bsoybeans?\\b",
+        "\\bsoy(?:a)?\\s*lecithin\\b",
+        "\\bsoy(?:a)?\\s*protein\\b",
+        "\\btofu\\b",
+        "\\bedamame\\b",
+        "\\bins\\s*322\\b",
+        "\\be322\\b"
+      ]
+    },
+    "tree nuts": {
+      "display_name": "Tree Nuts",
+      "severity": "red",
+      "reason": "Matched '{match}' from your Tree Nuts watchlist.",
+      "patterns": [
+        "\\balmonds?\\b",
+        "\\bcashews?\\b",
+        "\\bwalnuts?\\b",
+        "\\bpistachios?\\b",
+        "\\bhazelnuts?\\b",
+        "\\bpecans?\\b",
+        "\\bmacadamia\\b",
+        "\\bbrazil\\s*nuts?\\b",
+        "\\bpine\\s*nuts?\\b"
+      ]
+    },
+    "eggs": {
+      "display_name": "Eggs",
+      "severity": "red",
+      "reason": "Matched '{match}' from your Eggs watchlist.",
+      "patterns": [
+        "\\beggs?\\b",
+        "\\balbum[ie]n\\b",
+        "\\begg\\s*(?:white|yolk|powder|solids)\\b",
+        "\\bovalbumin\\b",
+        "\\blysozyme\\b"
+      ]
+    },
+    "sesame": {
+      "display_name": "Sesame",
+      "severity": "red",
+      "reason": "Matched '{match}' from your Sesame watchlist.",
+      "patterns": [
+        "\\bsesame\\b",
+        "\\btahini\\b",
+        "\\bgingelly\\b"
+      ]
+    },
+    "shellfish": {
+      "display_name": "Shellfish",
+      "severity": "red",
+      "reason": "Matched '{match}' from your Shellfish watchlist.",
+      "patterns": [
+        "\\bshellfish\\b",
+        "\\bshrimp\\b",
+        "\\bprawns?\\b",
+        "\\bcrab\\b",
+        "\\blobster\\b",
+        "\\bcrustaceans?\\b",
+        "\\boysters?\\b",
+        "\\bmussels?\\b"
+      ]
+    }
+  },
+  "additives": [
+    {
+      "id": "trans_fat",
+      "name": "Trans / Hydrogenated Fat",
+      "severity": "yellow",
+      "reason": "Contains hydrogenated fats, vanaspati, or trans fats.",
+      "patterns": [
+        "\\b(?:partially\\s+|fully\\s+)?hydrogenated\\b",
+        "\\btrans\\s*fats?\\b",
+        "\\bvanaspati\\b",
+        "\\binteresterified\\s*(?:vegetable\\s*)?fat\\b"
+      ]
+    },
+    {
+      "id": "artificial_sweetener",
+      "name": "Artificial Sweetener",
+      "severity": "yellow",
+      "reason": "Contains synthetic non-nutritive sweeteners.",
+      "patterns": [
+        "\\baspartame\\b",
+        "\\bsucralose\\b",
+        "\\bacesulfame(?:\\s*-?\\s*k|\\s+potassium)?\\b",
+        "\\bsaccharin\\b",
+        "\\bneotame\\b",
+        "\\bins\\s*(?:950|951|954|955|961)\\b",
+        "\\be(?:950|951|954|955|961)\\b"
+      ]
+    },
+    {
+      "id": "flavor_enhancer_msg",
+      "name": "Flavor Enhancer (MSG / INS 621–635)",
+      "severity": "yellow",
+      "reason": "Contains added umami flavor enhancers such as MSG (INS 621) or disodium ribonucleotides.",
+      "patterns": [
+        "\\bmonosodium\\s*glutamate\\b",
+        "\\bmsg\\b",
+        "\\bdisodium\\s*(?:guanylate|inosinate|5'?\\s*-?\\s*ribonucleotides?)\\b",
+        "\\bins\\s*(?:621|627|631|635)\\b",
+        "\\be(?:621|627|631|635)\\b"
+      ]
+    },
+    {
+      "id": "synthetic_preservative",
+      "name": "Synthetic Preservative & Antioxidant",
+      "severity": "yellow",
+      "reason": "Contains synthetic preservatives or chemical antioxidants (e.g., sodium benzoate, TBHQ, BHA/BHT, nitrites).",
+      "patterns": [
+        "\\bsodium\\s*benzoate\\b",
+        "\\bpotassium\\s*sorbate\\b",
+        "\\bsodium\\s*nitrit?e\\b",
+        "\\bsodium\\s*nitrate\\b",
+        "\\btbhq\\b",
+        "\\btertiary\\s*butyl\\s*hydroquinone\\b",
+        "\\bbha\\b",
+        "\\bbht\\b",
+        "\\b(?:sodium|potassium)\\s*metabisulph?ite\\b",
+        "\\bins\\s*(?:202|211|223|224|250|251|319|320|321)\\b",
+        "\\be(?:202|211|223|224|250|251|319|320|321)\\b"
+      ]
+    },
+    {
+      "id": "synthetic_color",
+      "name": "Synthetic Food Color",
+      "severity": "yellow",
+      "reason": "Contains artificial coal-tar or synthetic food dyes.",
+      "patterns": [
+        "\\btartrazine\\b",
+        "\\bsunset\\s*yellow\\b",
+        "\\ballura\\s*red\\b",
+        "\\bbrilliant\\s*blue\\b",
+        "\\bponceau\\s*4r\\b",
+        "\\bcarmoisine\\b",
+        "\\berythrosine\\b",
+        "\\bartificial\\s*colou?rs?\\b",
+        "\\bsynthetic\\s*food\\s*colou?rs?\\b",
+        "\\bins\\s*(?:102|110|122|124|127|129|133|150d)\\b",
+        "\\be(?:102|110|122|124|127|129|133|150d)\\b"
+      ]
+    },
+    {
+      "id": "synthetic_emulsifier",
+      "name": "Synthetic Emulsifier & Stabilizer",
+      "severity": "yellow",
+      "reason": "Contains ultra-processed industrial emulsifiers or stabilizers.",
+      "patterns": [
+        "\\bpolysorbate\\s*(?:60|65|80)\\b",
+        "\\bcarrageenan\\b",
+        "\\bcarboxymethyl\\s*cellulose\\b",
+        "\\bdatem\\b",
+        "\\bsodium\\s*stearoyl\\s*lactylate\\b",
+        "\\bins\\s*(?:407|433|435|466|472e|481)\\b",
+        "\\be(?:407|433|435|466|472e|481)\\b"
+      ]
+    }
+  ]
+}
